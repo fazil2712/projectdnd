@@ -1,0 +1,28 @@
+{
+  "name": "HALP",
+  "race": "Human",
+  "class": "Fighter",
+  "backstory": "",
+  "level": 1,
+  "xp": 0,
+  "max_xp": 300,
+  "hp": 10,
+  "max_hp": 10,
+  "gp": 10,
+  "sp": 10,
+  "cp": 10,
+  "attributes": {
+    "Cha": 9,
+    "Con": 16,
+    "Dex": 9,
+    "Int": 16,
+    "Str": 16,
+    "Wis": 9
+  },
+  "features": [],
+  "inventory": [
+    "Iron Sword",
+    "Chainmail"
+  ],
+  "spells": null
+}
