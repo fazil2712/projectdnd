@@ -1,16 +1,18 @@
 {
   "name": "HALP",
+  "ac": 10,
   "race": "Human",
-  "class": "Fighter",
-  "backstory": "",
+  "class": "Wizard",
+  "backstory": "Born into a life of abuse in the real world, HALP was on the verge of ending it all when he was whisked away to another dimension. There, he helped a hero complete a grand quest, only to be ripped away the moment they triumphed. He soon realized his fate: he is an eternal supporting player, teleported from world to world to aid \"Main Characters\"—or even villains—only to have his stats and gear reset to zero every time he moves on.\n\n\n\n\n\n\n\nDespite these resets, HALP has become a master of all trades. He has studied under the greatest mentors across the multiverse, mastering elite martial arts and become the pinnacle of the magic world.\n\n\n\n\n\n\n\nAfter a rare, crushing defeat at the hands of a villain, he expected death. Instead, he awoke in this world. While the cycle feels familiar, HALP senses a shift in the air. After a lifetime of finishing everyone else's stories, he feels this world might finally hold the end of his own.",
   "level": 1,
-  "xp": 0,
+  "xp": 225,
   "max_xp": 300,
-  "hp": 10,
-  "max_hp": 10,
-  "gp": 10,
-  "sp": 10,
-  "cp": 10,
+  "hp": 6,
+  "max_hp": 9,
+  "gp": 9,
+  "sp": 15,
+  "cp": 15,
+  "attribute_points": 0,
   "attributes": {
     "Cha": 9,
     "Con": 16,
@@ -20,9 +22,44 @@
     "Wis": 9
   },
   "features": [],
-  "inventory": [
-    "Iron Sword",
-    "Chainmail"
+  "proficiencies": [
+    "Arcana",
+    "History"
   ],
-  "spells": null
+  "weapons": [
+    {
+      "name": "Quarterstaff",
+      "damage": "1d6",
+      "damage_type": "bludgeoning",
+      "properties": [
+        "versatile"
+      ]
+    },
+    {
+      "name": "Serrated Shank",
+      "damage": "1d4",
+      "damage_type": "piercing",
+      "properties": [
+        "finesse",
+        "light"
+      ]
+    }
+  ],
+  "armors": [],
+  "inventory": [
+    "Spellbook",
+    "component pouch",
+    "scholar's pack",
+    "Salt-Rat, Tattered Shark-Hide Map",
+    "3 Serrated Shanks"
+  ],
+  "spells": [
+    "Prestidigitation",
+    "Ray of Frost",
+    "Comprehend Languages",
+    "Shield",
+    "Mending",
+    "Unseen Servant",
+    "Burning Hands"
+  ]
 }

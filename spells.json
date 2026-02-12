@@ -1,0 +1,324 @@
+[
+  {
+    "name": "Chill Touch",
+    "quick_description": "Skeletal hand deals damage and prevents healing.",
+    "detailed_description": "You create a ghostly, skeletal hand in the space of a creature within range. Make a ranged spell attack against the creature to assail it with the chill of the grave. On a hit, the target takes 1d8 necrotic damage, and it can't regain hit points until the start of your next turn. Until then, the hand clings to the target. If you hit an undead target, it also has disadvantage on attack rolls against you until the end of your next turn.",
+    "level": 0,
+    "class_requirement": ["Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Eldritch Blast",
+    "quick_description": "Beam of crackling energy deals force damage.",
+    "detailed_description": "A beam of crackling energy streaks toward a creature within range. Make a ranged spell attack against the target. On a hit, the target takes 1d10 force damage.",
+    "level": 0,
+    "class_requirement": ["Warlock"]
+  },
+  {
+    "name": "Poison Spray",
+    "quick_description": "Project a puff of noxious gas.",
+    "detailed_description": "You extend your hand toward a creature you can see within range and project a puff of noxious gas from your palm. The creature must succeed on a Constitution saving throw or take 1d12 poison damage.",
+    "level": 0,
+    "class_requirement": ["Druid", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "True Strike",
+    "quick_description": "Gain advantage on your next attack.",
+    "detailed_description": "You extend your hand and point a finger at a target in range. Your magic grants you a brief insight into the target's defenses. On your next turn, you gain advantage on your first attack roll against the target, provided that this spell hasn't ended.",
+    "level": 0,
+    "class_requirement": ["Bard", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Fire Bolt",
+    "quick_description": "Hurl a mote of fire at a creature or object.",
+    "detailed_description": "Make a ranged spell attack. On a hit, the target takes 1d10 fire damage. A flammable object hit by this spell ignites if it isn't being worn or carried.",
+    "level": 0,
+    "class_requirement": ["Wizard"]
+  },
+  {
+    "name": "Sacred Flame",
+    "quick_description": "Flame-like radiance descends on a creature.",
+    "detailed_description": "The target must succeed on a Dexterity saving throw or take 1d8 radiant damage. The target gains no benefit from cover for this saving throw.",
+    "level": 0,
+    "class_requirement": ["Cleric"]
+  },
+  {
+    "name": "Magic Missile",
+    "quick_description": "Create three glowing darts of magical force.",
+    "detailed_description": "You create three glowing darts of magical force. Each dart hits a creature of your choice that you can see within range. A dart deals 1d4 + 1 force damage to its target.",
+    "level": 1,
+    "class_requirement": ["Wizard"]
+  },
+  {
+    "name": "Cure Wounds",
+    "quick_description": "A creature you touch regains hit points.",
+    "detailed_description": "A creature you touch regains a number of hit points equal to 1d8 + your spellcasting ability modifier.",
+    "level": 1,
+    "class_requirement": ["Cleric"]
+  },
+  {
+    "name": "Mage Hand",
+    "quick_description": "Create a spectral, floating hand to manipulate objects.",
+    "detailed_description": "A spectral, floating hand appears at a point you choose within 30 feet. You can use your action to control the hand to manipulate an object, open an unlocked door or container, stow or retrieve an item, or pour a vial. The hand can't attack, activate magic items, or carry more than 10 pounds.",
+    "level": 0,
+    "class_requirement": ["Bard", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Mending",
+    "quick_description": "Repair a single break or tear in an object you touch.",
+    "detailed_description": "This spell repairs a single break or tear in an object you touch, such as a broken key, a torn cloak, or a leaking wineskin. As long as the break or tear is no longer than 1 foot in any dimension, you mend it, leaving no trace of the former damage. This spell can physically repair a magic item or construct, but the spell can’t restore magic to such an object.",
+    "level": 0,
+    "class_requirement": ["Bard", "Cleric", "Druid", "Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Minor Illusion",
+    "quick_description": "Create a sound or an image of an object.",
+    "detailed_description": "You create a sound or an image of an object within 30 feet that lasts for 1 minute. The image must be no larger than a 5-foot cube and cannot create sensory effects like smell. If a creature uses its action to examine the sound or image, it can determine that it is an illusion with a successful Intelligence (Investigation) check against your spell save DC.",
+    "level": 0,
+    "class_requirement": ["Bard", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Prestidigitation",
+    "quick_description": "Perform minor magical tricks and sensory effects.",
+    "detailed_description": "You create a minor magical trick within 10 feet. Effects include: an instantaneous harmless sensory effect (sparks, puff of wind, faint music, odor), lighting or snuffing a candle or torch, cleaning or soiling a 1 cubic foot object, chilling or warming material, placing a small mark on a surface for 1 hour, or creating a nonmagical trinket in your hand until the end of your next turn.",
+    "level": 0,
+    "class_requirement": ["Bard", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Ray of Frost",
+    "quick_description": "Hurl a frigid beam of blue-white light to damage and slow a creature.",
+    "detailed_description": "Make a ranged spell attack against the target. On a hit, it takes 1d8 cold damage, and its speed is reduced by 10 feet until the start of your next turn.",
+    "level": 0,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Burning Hands",
+    "quick_description": "Shoot a thin sheet of flames from your fingertips.",
+    "detailed_description": "As you hold your hands with thumbs touching and fingers spread, a thin sheet of flames shoots forth. Each creature in a 15-foot cone must make a Dexterity saving throw. A creature takes 3d6 fire damage on a failed save, or half as much damage on a successful one. The fire ignites any flammable objects in the area that aren’t being worn or carried.",
+    "level": 1,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Illusory Script",
+    "quick_description": "Write a message visible only to certain creatures.",
+    "detailed_description": "You write on parchment, paper, or some other suitable writing material and imbue it with a potent illusion that lasts for the duration. To you and any creatures you designate when you cast the spell, the writing appears normal, written in your hand, and conveys whatever meaning you intended when you wrote the text. To all others, the writing appears as if it were written in an unknown or magical script that is unintelligible.",
+    "level": 1,
+    "class_requirement": ["Bard", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Protection from Evil and Good",
+    "quick_description": "Protect a creature from aberrations, fiends, and undead.",
+    "detailed_description": "Until the spell ends, one willing creature you touch is protected against certain types of creatures: aberrations, celestials, elementals, fey, fiends, and undead. The protection grants several benefits. Creatures of those types have disadvantage on attack rolls against the target. The target also can't be charmed, frightened, or possessed by them.",
+    "level": 1,
+    "class_requirement": ["Cleric", "Paladin", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Comprehend Languages",
+    "quick_description": "Understand the literal meaning of any spoken or written language.",
+    "detailed_description": "For 1 hour, you understand the literal meaning of any spoken language that you hear. You also understand any written language that you see, but you must be touching the surface on which the words are written. This spell doesn’t decode secret messages in a text or a glyph.",
+    "level": 1,
+    "class_requirement": ["Bard", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Shield",
+    "quick_description": "Create an invisible barrier of magical force to block attacks.",
+    "detailed_description": "An invisible barrier of magical force appears and protects you. Until the start of your next turn, you have a +5 bonus to AC, including against the triggering attack, and you take no damage from magic missile.",
+    "level": 1,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Mage Armor",
+    "quick_description": "Surround a willing creature with a protective magical force.",
+    "detailed_description": "You touch a willing creature who isn’t wearing armor, and a protective magical force surrounds it for 8 hours. The target’s base AC becomes 13 + its Dexterity modifier. The spell ends if the target dons armor or if you dismiss the spell as an action.",
+    "level": 1,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Unseen Servant",
+    "quick_description": "Create an invisible, mindless force to perform simple tasks.",
+    "detailed_description": "This spell creates an invisible, mindless, shapeless force that performs simple tasks at your command for 1 hour. It has AC 10, 1 hit point, and a Strength of 2, and it can’t attack. As a bonus action, you can mentally command the servant to move up to 15 feet and interact with an object or perform simple tasks like cleaning, fetching, or lighting fires.",
+    "level": 1,
+    "class_requirement": ["Bard", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Gust of Wind",
+    "quick_description": "A line of strong wind blasts from you.",
+    "detailed_description": "A line of strong wind 60 feet long and 10 feet wide blasts from you in a direction you choose for the duration. Each creature that starts its turn in the line must succeed on a Strength saving throw or be pushed 15 feet away from you in a direction following the line. Any creature in the line must spend 2 feet of movement for every 1 foot it moves when moving closer to you.",
+    "level": 2,
+    "class_requirement": ["Druid", "Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Hold Person",
+    "quick_description": "Paralyze a humanoid you can see.",
+    "detailed_description": "Choose a humanoid that you can see within range. The target must succeed on a Wisdom saving throw or be paralyzed for the duration. At the end of each of its turns, the target can make another Wisdom saving throw. On a success, the spell ends on the target.",
+    "level": 2,
+    "class_requirement": ["Bard", "Cleric", "Druid", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Invisibility",
+    "quick_description": "A creature you touch becomes invisible.",
+    "detailed_description": "A creature you touch becomes invisible until the spell ends. Anything the target is wearing or carrying is invisible as long as it is on the target's person. The spell ends for a target that attacks or casts a spell.",
+    "level": 2,
+    "class_requirement": ["Bard", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Knock",
+    "quick_description": "Unlock an object or door.",
+    "detailed_description": "Choose an object that you can see within range. The object can be a door, a box, a chest, a set of manacles, a padlock, or another object that contains a mundane or magical means that prevents access. A target that is held shut by a mundane lock or that is stuck or barred becomes unlocked, unstuck, or unbarred.",
+    "level": 2,
+    "class_requirement": ["Bard", "Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Levitate",
+    "quick_description": "One creature or object rises vertically.",
+    "detailed_description": "One creature or loose object of your choice that you can see within range rises vertically, up to 20 feet, and remains suspended there for the duration. The spell can levitate a target that weighs up to 500 pounds. An unwilling creature that succeeds on a Constitution saving throw is unaffected.",
+    "level": 2,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Locate Object",
+    "quick_description": "Sense the direction of a specific object.",
+    "detailed_description": "Describe or name an object that is familiar to you. You sense the direction to the object's location, as long as that object is within 1,000 feet of you. If the object is in motion, you know the direction of its movement.",
+    "level": 2,
+    "class_requirement": ["Bard", "Cleric", "Druid", "Paladin", "Ranger", "Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Magic Mouth",
+    "quick_description": "Implant a message in an object.",
+    "detailed_description": "You implant a message within an object in range, a message that is uttered when a trigger condition is met. The message can be up to 25 words long and delivered over a duration of 10 minutes.",
+    "level": 2,
+    "class_requirement": ["Bard", "Wizard"]
+  },
+  {
+    "name": "Magic Weapon",
+    "quick_description": "Weapon becomes magical.",
+    "detailed_description": "You touch a nonmagical weapon. Until the spell ends, that weapon becomes a magic weapon with a +1 bonus to attack rolls and damage rolls.",
+    "level": 2,
+    "class_requirement": ["Paladin", "Wizard"]
+  },
+  {
+    "name": "Mirror Image",
+    "quick_description": "Three illusory duplicates appear.",
+    "detailed_description": "Three illusory duplicates of yourself appear in your space. Until the spell ends, the duplicates move with you and mimic your actions, shifting position so it's impossible to track which image is real. Each time a creature targets you with an attack, roll a d20 to determine whether it targets you or one of the duplicates.",
+    "level": 2,
+    "class_requirement": ["Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Misty Step",
+    "quick_description": "Teleport up to 30 feet to an unoccupied space.",
+    "detailed_description": "Briefly surrounded by silvery mist, you teleport up to 30 feet to an unoccupied space that you can see.",
+    "level": 2,
+    "class_requirement": ["Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Blur",
+    "quick_description": "Attacks against you have disadvantage.",
+    "detailed_description": "Your body becomes blurred, shifting and wavering to all who can see you. For the duration, any creature has disadvantage on attack rolls against you. An attacker is immune to this effect if it doesn't rely on sight, as with blindsight, or can see through illusions, as with truesight.",
+    "level": 2,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Continual Flame",
+    "quick_description": "A flame, equivalent to a torch, springs forth.",
+    "detailed_description": "A flame, equivalent in brightness to a torch, springs forth from an object that you touch. The effect looks like a regular flame, but it creates no heat and doesn't use oxygen. A continual flame can be covered or hidden but not smothered or quenched.",
+    "level": 2,
+    "class_requirement": ["Cleric", "Wizard"]
+  },
+  {
+    "name": "Darkness",
+    "quick_description": "Magical darkness spreads from a point.",
+    "detailed_description": "Magical darkness spreads from a point you choose within range to fill a 15-foot-radius sphere for the duration. The darkness spreads around corners. A creature with darkvision can't see through this darkness, and nonmagical light can't illuminate it.",
+    "level": 2,
+    "class_requirement": ["Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Darkvision",
+    "quick_description": "Grant a creature darkvision.",
+    "detailed_description": "You touch a willing creature to grant it the ability to see in the dark. For the duration, that creature has darkvision out to a range of 60 feet.",
+    "level": 2,
+    "class_requirement": ["Druid", "Ranger", "Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Detect Thoughts",
+    "quick_description": "Read the thoughts of certain creatures.",
+    "detailed_description": "For the duration, you can read the thoughts of certain creatures. When you cast the spell and as your action on each turn until the spell ends, you can focus your mind on any one creature that you can see within 30 feet of you. If the creature you choose has an Intelligence of 3 or lower or doesn't speak any language, the creature is unaffected.",
+    "level": 2,
+    "class_requirement": ["Bard", "Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Enlarge/Reduce",
+    "quick_description": "Change the size of a creature or object.",
+    "detailed_description": "You cause a creature or an object you can see within range to grow larger or smaller for the duration. Choose either a creature or an object that is neither worn nor carried. If the target is unwilling, it can make a Constitution saving throw. On a success, the spell has no effect.",
+    "level": 2,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Flaming Sphere",
+    "quick_description": "Create a ball of fire that rams enemies.",
+    "detailed_description": "A 5-foot-diameter sphere of fire appears in an unoccupied space of your choice within range and lasts for the duration. Any creature that ends its turn within 5 feet of the sphere must make a Dexterity saving throw. The creature takes 2d6 fire damage on a failed save, or half as much damage on a successful one.",
+    "level": 2,
+    "class_requirement": ["Druid", "Wizard"]
+  },
+  {
+    "name": "Animate Dead",
+    "quick_description": "Create an undead servant.",
+    "detailed_description": "This spell creates an undead servant. Choose a pile of bones or a corpse of a medium or small humanoid within range. Your spell imbues the target with a foul mimicry of life, raising it as an undead creature.",
+    "level": 3,
+    "class_requirement": ["Cleric", "Wizard"]
+  },
+  {
+    "name": "Bestow Curse",
+    "quick_description": "Curse a creature.",
+    "detailed_description": "You touch a creature, and that creature must succeed on a Wisdom saving throw or become cursed for the duration of the spell. When you cast this spell, choose the nature of the curse from options like disadvantage on ability checks, disadvantage on attacks, or wasting their turn.",
+    "level": 3,
+    "class_requirement": ["Bard", "Cleric", "Wizard"]
+  },
+  {
+    "name": "Blink",
+    "quick_description": "Shift between material and ethereal planes.",
+    "detailed_description": "Roll a d20 at the end of each of your turns for the duration of the spell. On a roll of 11 or higher, you vanish from your current plane of existence and appear in the Ethereal Plane (the spell fails and the casting is wasted if you were already on that plane). At the start of your next turn, and when the spell ends if you are on the Ethereal Plane, you return to an unoccupied space of your choice that you can see within 10 feet of the space you vanished from.",
+    "level": 3,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Clairvoyance",
+    "quick_description": "See or hear a familiar location.",
+    "detailed_description": "You create an invisible sensor within range in a location familiar to you (a place you have visited or seen before) or in an obvious location that is unfamiliar to you (such as behind a door, around a corner, or in a grove of trees). The sensor remains in place for the duration, and it can't be attacked or otherwise interacted with.",
+    "level": 3,
+    "class_requirement": ["Bard", "Cleric", "Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Counterspell",
+    "quick_description": "Interrupt a creature casting a spell.",
+    "detailed_description": "You attempt to interrupt a creature in the process of casting a spell. If the creature is casting a spell of 3rd level or lower, its spell fails and has no effect. If it is casting a spell of 4th level or higher, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a success, the creature's spell fails and has no effect.",
+    "level": 3,
+    "class_requirement": ["Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Dispel Magic",
+    "quick_description": "End spells on a creature or object.",
+    "detailed_description": "Choose one creature, object, or magical effect within range. Any spell of 3rd level or lower on the target ends. For each spell of 4th level or higher on the target, make an ability check using your spellcasting ability. The DC equals 10 + the spell's level. On a success, the spell ends.",
+    "level": 3,
+    "class_requirement": ["Bard", "Cleric", "Druid", "Paladin", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Fear",
+    "quick_description": "Creatures drop items and flee.",
+    "detailed_description": "You project a phantasmal image of a creature's worst fears. Each creature in a 30-foot cone must succeed on a Wisdom saving throw or drop whatever it is holding and become frightened for the duration. While frightened by this spell, a creature must take the Dash action and move away from you by the safest available route on each of its turns.",
+    "level": 3,
+    "class_requirement": ["Bard", "Sorcerer", "Warlock", "Wizard"]
+  },
+  {
+    "name": "Fireball",
+    "quick_description": "A bright streak flashes to a point and explodes.",
+    "detailed_description": "A bright streak flashes from your pointing finger to a point you choose within range and then blossoms with a low roar into an explosion of flame. Each creature in a 20-foot-radius sphere centered on that point must make a Dexterity saving throw. A target takes 8d6 fire damage on a failed save, or half as much damage on a successful one.",
+    "level": 3,
+    "class_requirement": ["Sorcerer", "Wizard"]
+  },
+  {
+    "name": "Fly",
+    "quick_description": "Grant a creature a flying speed of 60 feet.",
+    "detailed_description": "You touch a willing creature. The target gains a flying speed of 60 feet for the duration. When the spell ends, the target falls if it is still aloft, unless it can stop the fall.",
+    "level": 3,
+    "class_requirement": ["Sorcerer", "Warlock", "Wizard"]
+  }
+]
