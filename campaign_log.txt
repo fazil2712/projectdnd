@@ -298,3 +298,280 @@ GM: Hello! GAL here in Liaison Mode. Regarding your question about tokens and th
 The 'context window' is my total memory capacity for this conversation. As our adventure grows longer, the very earliest messages might begin to 'roll off' the top of my memory, but the 'CURRENT CHARACTER STATUS' and 'KNOWN LORE' blocks are designed to stay pinned so I never forget who HALP is or the rules of Mal-Gatha. We still have a vast amount of 'memory' left before the story starts feeling thin. 
 
 Shall we return to the bridge of the Void-Clipper? That Scavenger-Drone just sent out a sonar pulse and it's starting to look grumpy.
+PLAYER: Ok let's get back on the adventure, i asked krev if he knew any save spot we could hide in, while doing so i cast prestidigitation away from our hiding spot to buy us more time from the drones
+GM: Krev huddles against a vibrating bulkhead, his eyes darting toward the aft of the ship as your magic takes hold. Away from your position, the sound of a heavy, metallic 'CLANG' echoes through the engine room, followed by the high-pitched whistle of a venting steam pipe—all conjured by your Prestidigitation. 
+
+The Scavenger-Drone’s red sensor-lens flares. It emits a series of rapid, agitated clicks and instantly scuttles away from you, its multi-jointed legs sparking against the ceiling as it races toward the noise you've manufactured.
+
+'Sharp move, HALP,' Krev whispers, his voice trembling with a mix of relief and nerves. 'The Shattered Spire isn't far. It’s an old observation tower from a world called Ool-Goth that pierced through the Flux. It’s shielded against these drones, but we have to cross 'The Slag-Heaps' to get there. It’s open ground, filled with magnetic dust and the husks of dead titans.'
+
+He points toward the bridge's cracked viewport. About three hundred yards away, a jagged, leaning tower of black iron and reinforced glass stabs upward from the scrap. Between you and the spire lie mounds of rusted gears and several massive, motionless mechanical hands of a fallen colossus.
+
+(Krev the Scrape Stats: AC 11, HP 12, Rusty Chisel +3 to hit, 1d4+1 piercing).
+(Scavenger-Drone Stats: AC 13, HP 10, Shock-Prod +4 to hit, 1d6+2 lightning).
+
+The drone is occupied for now, but its sonar pings are growing more frequent. How do you want to navigate the Slag-Heaps to reach the Spire?
+(Proficiency +2 Applied)
+[SYSTEM] 🎲 Arcana Check (DC 12). Roll: 16. Result: Success. The distraction is perfectly timed. The drone is completely fooled by the phantom noise, giving you a clear window to slip toward the exit.
+[SYSTEM] 📝 Updates: +25 XP
+PLAYER: I asked krev once again, "tell me, are those scavenger drones brace enough to go there with us?"
+GM: Krev wipes a smudge of glowing blue flux-energy from his salt-crusted sleeve, his gaze fixed on the leaning silhouette of the Shattered Spire. 'Brave?' he rasps with a dry, mirthless chuckle. 'Drones don't have hearts, HALP. They have directives. And the directive for the Spire is: *Stay Away*.'
+
+He points to the base of the tower, where faint, rhythmic ripples of distorted air shimmer like heat-haze against the scrap heaps. 'The Spire emits a localized null-field. It’s ancient tech from the world of Ool-Goth. Any drone that crosses that line has its logic-core cooked instantly. They'll chase us right up to the perimeter, but they won't step a mechanical foot inside.'
+
+Krev looks out over the Slag-Heaps—the graveyard of titans. 'The problem isn't their bravery, it's our speed. We’re out in the open here. If we’re too slow, they’ll pin us down with those shock-prods before we ever hit the null-field. And the magnetic dust in the air... it plays tricks on the eyes. Stay close to the colossus hands; they'll provide the best cover.'
+
+Behind you, the Scavenger-Drone in the aft of the ship emits another sonar-ping, louder this time. It’s finished investigating your *Prestidigitation* and is turning its red sensor back toward the bridge.
+
+(Scavenger-Drone Stats: AC 13, HP 10, Shock-Prod +4 to hit, 1d6+2 lightning).
+(Krev the Scrape Stats: AC 11, HP 12, Rusty Chisel +3 to hit, 1d4+1 piercing).
+
+What is your plan for crossing the open ground?
+PLAYER: Gal how many spell slot do i have left
+GM: GAL here! According to the current system data in your status block, you have **2 out of 2** Level 1 spell slots available. 
+
+It seems that despite the heavy casting during your escape from the Calcified Cask, your arcane reserves are currently showing as full. This means you have two 'leveled' spells (like *Burning Hands*, *Shield*, or *Unseen Servant*) ready to go before you'll need a long rest. As always, your Cantrips—*Ray of Frost*, *Prestidigitation*, and *Mending*—can be cast as many times as you like without consuming slots.
+
+You are currently standing at the bridge of the Void-Clipper, looking out at the Slag-Heaps. The Scavenger-Drone is still searching the aft of the ship, but its sonar pings are getting closer. What's the plan, HALP?
+PLAYER: I cast unseen servant to bait the drones with the same technique as before, i then signaled for krev to run to the spire
+GM: You focus your will, and the invisible force of the servant manifests beside the leaking cooling-veins of the ship. It plunges its translucent limbs into the glowing blue flux-energy, becoming a shimmering, neon-blue streak as it dashes toward the aft of the vessel. The Scavenger-Drone lets out a series of frantic, high-pitched chirps and instantly abandons the bridge, its metal legs clicking like a hailstorm on the hull as it pursues the decoy.
+
+'Move!' Krev hisses, his face pale in the violet light. You squeeze through the jammed iris-hatch and drop onto the fine, black sand of the Slag-Heaps. The air here is charged with static; tiny particles of magnetic dust cling to your clothes and the serrated shanks at your belt, making them hum with a faint, vibrating frequency.
+
+You and Krev sprint toward the massive, rusted hands of the colossus. The ground is treacherous—piles of jagged gears and shattered brass casings that crunch underfoot. Three hundred yards ahead, the Shattered Spire leans against the bruised sky, the air around its base shimmering with the distorted ripples of its Null-Field.
+
+Suddenly, a second red beam sweeps across the scrap from your right. Another drone, perched atop a mound of rusted titan-ribs, has spotted your movement. It lets out a piercing whistle, and you hear the distant answering chitter from the drone inside the ship. They are converging on your position.
+
+(Scavenger-Drone 1 & 2 Stats: AC 13, HP 10, Shock-Prod +4 to hit, 1d6+2 lightning).
+[SYSTEM] 📉 Spell Slot Consumed: Level 1
+[SYSTEM] 📝 Updates: +25 XP
+PLAYER: "God damn it" i says and then i cast Ray of frost on the whistling drone
+GM: The black magnetic dust swirls around your boots as you pivot, leveling your hand at the whistling drone perched atop the titan-ribs. A streak of blue-white light lances through the bruising indigo air, striking the brass orb with a violent crack. Ice instantly blooms over its multi-jointed legs, turning its high-pitched whistle into a grinding, metallic groan as its movement becomes heavy and sluggish.
+
+'Hit it and move, HALP!' Krev screams over his shoulder, his boots kicking up fine iron filings as he sprints toward the massive, rusted colossus hand. 
+
+Behind you, the first drone emerges from the Void-Clipper. It pauses, its red sensor flickering between your glowing Unseen Servant and the sound of your frost-bolt hitting its companion. It lets out an aggressive, electronic chitter and begins to accelerate toward you, its shock-prod sparking with yellow electricity.
+
+(Scavenger-Drone 1 Stats: AC 13, HP 10, Shock-Prod +4 to hit, 1d6+2 lightning).
+(Scavenger-Drone 2 Stats: AC 13, HP 5, Shock-Prod +4 to hit, 1d6+2 lightning - *Speed reduced by 10ft*).
+
+The first drone is closing the distance rapidly. What do you do?
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d8([1]) + 3 = **4** cold damage!
+[SYSTEM] 🎲 Spell Attack Check (DC 13). Roll: 11. Result: Success. The Ray of Frost strikes the whistling drone's joints, encasing them in rime and slowing its mechanical responses.
+[SYSTEM] 📝 Updates: +20 XP
+PLAYER: While running I cast prestidigitation again in other direction to bait out Its shock prod
+GM: As you sprint across the crunching magnetic sand, you snap your fingers, sending a sudden burst of crackling magical sparks and a loud 'SNAP' echoing from a pile of rusted gears fifteen feet to your left. The lead Scavenger-Drone’s logic-core misinterprets the sensory input as a primary target. It lurches mid-air, its three legs twitching as it pivots and lunges toward the phantom noise, discharging its shock-prod in a violent arc of yellow electricity that sizzles harmlessly against a rusted bulkhead.
+
+'Now! Into the shimmer!' Krev screams, his voice cracking with desperation as he dives headlong into the rippling air at the base of the tower. 
+
+You follow, crossing the threshold of the Null-Field. The high-pitched whine of the drones behind you is suddenly cut short, replaced by a heavy, absolute silence. You look back to see the two drones frozen at the edge of the perimeter, their red sensors flickering erratically before going dark. They hover there, powerless to enter. 
+
+As you lean against the cold, black iron of the Shattered Spire to catch your breath, a sudden, familiar warmth floods your chest—the 'Reset' ache is momentarily pushed back by a surge of clarity and growing power. Your experiences in the Shallows have sharpened your focus. 
+
+**HALP, you have reached Level 2!** Check your Character Sheet to spend your new Attribute Points and see your improved stats.
+
+(Scavenger-Drone 1 Stats: AC 13, HP 10, Shock-Prod +4 to hit, 1d6+2 lightning).
+(Scavenger-Drone 2 Stats: AC 13, HP 5, Shock-Prod +4 to hit, 1d6+2 lightning).
+(Proficiency +2 Applied)
+[SYSTEM] 🎲 Arcana Check (DC 12). Roll: 15. Result: Success. The drone is completely baited by your Prestidigitation, striking the empty air with its shock-prod and allowing you to reach the safety of the Null-Field.
+[SYSTEM] 📝 Updates: +5 XP
+[SYSTEM] 🎉 LEVEL UP! You are now Level 2. HP Roll: 1d6 (1) + 3 (Con) = +4 Max HP.
+PLAYER: "sooo do you have any plan now krev?"
+GM: The interior of the Shattered Spire is a stark contrast to the chaotic junk heaps outside. The walls are constructed from a seamless, matte-black alloy that feels unnaturally cold and seems to swallow the dim light. Hexagonal glass panels, reinforced with spiderweb-like filaments of silver, offer a fractured view of the two Scavenger-Drones hovering helplessly just outside the shimmering Null-Field.
+
+Krev collapses against a curved bulkhead, his chest heaving as he wipes a thick layer of black magnetic dust from his brow. 'My plan?' he wheezes, his voice echoing in the hollow, metallic chamber. 'My plan was to get to the Spire without being turned into a lightning-rod. We've done that. Now, we stay quiet. The Marrow-Watch doesn't have the stomach for the Graveyard, and the drones will eventually lose interest and return to their patrol routes.'
+
+He looks up at you, his milky eye widening as he notices the subtle shift in your posture—the way the 'Reset' fatigue seems to have been replaced by a fresh surge of arcane clarity. 'You’ve got that look again, HALP. Like you just found a hidden pocket in your soul. Whatever happened, don't waste it. This tower has three more levels above us. I’ve heard rumors that the Ool-Goth didn't just use this as a lookout; they kept relics here. Things that could help a man sail the Flux.'
+
+He gestures to a spiral staircase made of floating, gravity-defying plates of black metal that leads upward into the gloom. 'But first, look at you. You’re bleeding and your magic must be running thin. I'm going to shut my eyes for a bit.'
+
+(Krev the Scrape Stats: AC 11, HP 12, Rusty Chisel +3 to hit, 1d4+1 piercing).
+
+**DM NOTE:** You have reached **Level 2**! Check your Character Sheet to spend your new Attribute Points. Also, would you like to take a **Short Rest (1 hour)** or a **Long Rest (8 hours)** before you continue?
+PLAYER: "Relics huh, why dont anybody else come in here then? Those scraper at the tavern must be quite desperate, why dont they come in here too?"
+GM: Krev lets out a dry, rattling wheeze that might have been a laugh if his lungs weren't so full of magnetic dust. He leans his head back against the cold, black alloy of the wall, his milky eye staring up into the darkness of the higher floors.
+
+'Desperate? Aye, they’re desperate enough to slit a throat for a silver coin, but they aren’t suicidal,' Krev rasps. 'Crossing the Slag-Heaps is a death sentence for anyone without a trick up their sleeve or a wizard’s spark. Most scavengers who try to reach the Spire end up as charred husks for the drones to pick over. The Graveyard has a way of swallowing the slow.'
+
+He gestures vaguely toward the floating staircase. 'And then there’s the Spire itself. The 'Marrow-Watch' tells stories to keep the young ones from wandering off—tales of 'Caretakers' that still haunt the upper levels. Mechanical ghosts that don't need the Null-Field because they *are* the field. People come here for the relics, HALP, but the Spire usually keeps the people as relics instead.'
+
+He settles into a corner, clutching his bag of copper teeth to his chest. 'I’m staying right here by the door. If you’re planning on climbing higher to find those Ool-Goth treasures, you’d better be sure your magic is as sharp as your tongue.'
+
+You feel a thrum of power beneath your skin—the mark of your growth in this world. Your senses are sharper, your mind holding more complex arcane patterns than it did an hour ago. 
+
+**HALP, you are now Level 2.** Check your Character Sheet to spend your new Attribute Points. 
+
+(Krev the Scrape Stats: AC 11, HP 12, Rusty Chisel +3 to hit, 1d4+1 piercing).
+
+The tower is silent, save for the faint hum of the Null-Field. Do you want to take a **Short Rest (1 hour)** or a **Long Rest (8 hours)** here before exploring the upper levels?
+PLAYER: "alright then" i says as i try to find a good spot to take a long rest
+GM: The ground floor of the Shattered Spire is unnaturally silent, shielded from the static-filled winds and the mechanical chittering of the Slag-Heaps. You find a nook behind a curved console of dead Ool-Goth machinery. The surface is covered in a fine layer of soot-like dust, but it offers a bit of concealment from the spiral staircase leading upward. Krev has already settled into a shallow depression in the floor, his breathing rhythmic and raspy as he clutches his sack of teeth. 
+
+Outside, the red eyes of the Scavenger-Drones occasionally sweep past the glass, but the Null-Field holds firm, causing the air to ripple like water whenever they get too close. It seems as safe a place as any in Mal-Gatha to recover from the 'Reset' and your recent battles, though the rumors of 'Caretakers' on the upper floors linger in the cold air. 
+
+**Do you want to take a Long Rest (8 hours) or a Short Rest (1 hour)?**
+PLAYER: Long rest please
+GM: You wrap your travel-worn cloak around you, leaning against the cold, dead machinery of the Ool-Goth. The silence of the Spire is heavy, broken only by Krev's rhythmic, wet snoring. Outside the hexagonal windows, the violet sun has vanished, replaced by the 'Great Flux' above—a swirling nebula of metallic clouds and shimmering rifts that cast a restless, oily light over the scrap-heaps. 
+
+The scavenger-drones eventually dim their red eyes and retreat into the shadows of the titan-ribs, their search abandoned for the night. You drift into a deep sleep, and for the first time in many lives, your dreams are not of the 'Reset' but of the complex, geometric sigils of Ool-Goth magic. 
+
+You awaken eight hours later feeling the 'Reset' ache finally receding. Your mind feels sharp, your wounds have knitted shut, and the arcane reservoir within you has expanded to accommodate your growing power. The air in the tower is still, but the floating staircase above beckons. 
+
+Krev is already awake, gnawing on a piece of dried kelp. 'Morning, HALP. You were out for a while. The shimmer is still holding, but the shadows in the upper levels haven't moved. Ready to see what the Ool-Goth left behind?'
+
+**DM NOTE:** Your HP and Spell Slots are fully restored. Since you are now Level 2, ensure you have spent your new Attribute Points on your character sheet.
+[SYSTEM] 💤 **LONG REST:** HP fully restored. Spell Slots regained.
+PLAYER: "let's just go "i said as i ready myself.
+GM: You step onto the first floating plate of the staircase. It doesn't wobble; instead, it hums with a deep, subsonic frequency that vibrates through the soles of your boots. As you ascend, the ground floor shrinks below you, and the sickly emerald light of Hollow-Grit's kelp-lanterns fades, replaced by the cold, bruised violet of the Flux filtering through the Spire’s reinforced glass panels. Krev follows several steps behind, his hand white-knuckled on his rusty chisel, his milky eye darting toward the shadows between the floating steps.
+
+You reach the second level—a wide, circular chamber that smells of ozone and ancient, frozen dust. This floor appears to be a laboratory or observation deck. Massive, brass-rimmed lenses, some the size of cartwheels, are mounted on gimbaled arms, pointing toward the swirling metallic clouds of the Great Flux. In the center of the room, a holographic projector flickers with static, casting a ghostly blue light over a table covered in crystalline canisters and rusted tools.
+
+Suddenly, a soft, rhythmic *clink-clink-clink* echoes from the ceiling. A mechanical sentinel, shaped like a segmented metal centipede with a single, rotating crystalline eye, unfolds itself from a dark alcove. It drops to the floor with a heavy thud, its body glowing with a faint, pulsing amber light. It emits a sound like grinding glass—a warning in the forgotten tongue of Ool-Goth.
+
+Krev freezes, his breath hitching. 'That... that's a Caretaker, HALP. It doesn't look like it wants to share those relics.'
+
+(Ool-Goth Sentinel Stats: AC 15, HP 22, Pulse Beam +5 to hit, 1d8+3 force).
+
+What do you do?
+PLAYER: "ah yes, the cliche robot guarding the relic" i said as i cast Ray of frost on it
+GM: You extend your hand, the cold moisture in the laboratory's air crystallizing around your fingertips. A beam of pale blue light erupts from your palm, lancing across the chamber toward the Ool-Goth Sentinel. The mechanical centipede tries to coil its segmented body to avoid the strike, but your aim is true. The frost strikes its rotating crystalline eye directly, and a layer of jagged rime instantly spreads across its brass carapace. The creature emits a sound like grinding glass, its movements becoming noticeably stiff and heavy as the supernatural cold seeps into its internal clockwork. Krev ducks behind a large gimbaled lens, his eyes wide as he watches the machine sputter. 'Hit it again, HALP! Before it charges its beam!'
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d8([8]) + 3 = **11** cold damage!
+[SYSTEM] 🎲 Spell Attack Check (DC 15). Roll: 12. Result: Success. The Ray of Frost strikes the sentinel for 5 cold damage. Its mechanical speed is reduced as its joints begin to freeze. (Sentinel: 17/22 HP remaining).
+PLAYER: "hey why don't you help me too instead of telling me what to do heh krev?" I shouted to him as i cast burning hand to the sentinel
+GM: Krev flinches at your shout, his face pale as he ducks behind the massive brass gimbal. 'I'm a scraper, HALP, not a frontline brawler!' he yells back, his voice cracking. He fumbles with a loose, jagged piece of scrap metal on the floor, his hands shaking as he looks for an opening to throw it.
+
+You don't wait for his help. You press your thumbs together, and a 15-foot cone of roaring orange-and-blue flame erupts from your palms. The laboratory is instantly bathed in a blinding, thermal glare. The heat is so intense that the layer of frost from your previous spell doesn't just melt—it flash-steams, creating a violent pressure that cracks the Sentinel's ancient brass carapace.
+
+The mechanical centipede tries to coil itself into a defensive ball, but its frozen joints fail to respond in time. The fire engulfs its crystalline eye, and you hear the high-pitched shriek of warping metal. The amber light pulsing in its body flares once, blindingly bright, and then sputters out. The machine slumps to the floor, a smoking heap of molten scrap and shattered glass.
+
+Krev peeks out from behind the lens, coughing as the smell of burnt oil and ozone fills the room. 'By the Flux... you just melted a Caretaker,' he whispers, stepping cautiously toward the remains. 'That shouldn't be possible for a stray.'
+
+Beyond the smoking wreck, the holographic projector on the central table stabilizes, displaying a flickering map of the Spire's upper reaches. Resting beside the projector is a small, silver-filigree cylinder that hums with a faint, inviting resonance.
+[SYSTEM] 🎲 ENEMY ROLL - Ool-Goth Sentinel (Dexterity Save): Roll 6 + 2 = 8 vs DC 13. Result: FAILURE. The sentinel fails to dodge the blast. It takes 12 fire damage (3d6: 4+3+5) and is incinerated, its internal logic-core melting instantly. (Sentinel HP: 0/22).
+[SYSTEM] 📉 Spell Slot Consumed: Level 1
+[SYSTEM] 📝 Updates: +100 XP
+PLAYER: "sooo wheres the relic krev?" I ask to him sarcastically
+GM: Krev lets out a shaky, high-pitched laugh as he steps around the smoking remains of the Sentinel, his boots avoiding the pools of molten brass. 'Sarcastic, are we? Most strays would be praying to whatever gods they left behind after a scrap like that,' he mutters, though he eyes you with a new, unsettling level of respect. 
+
+He points a trembling finger at the central table. 'There’s your prize, HALP. If the stories are true, that’s an Ool-Goth Resonance-Cylinder. It’s not just jewelry; it’s a key. They used those to stabilize the Flux-Energy in their ships. Without it, sailing the metallic sea is like trying to swim through a lightning storm.'
+
+You approach the silver-filigree cylinder. As your hand nears it, the hum intensifies, vibrating in your teeth. Beside it, the holographic map flickers, showing the Spire's third level. A flashing red icon indicates a 'Flux-Battery' room—likely where the real power of this tower is stored. 
+
+However, as you reach for the cylinder, the holographic display shifts. A series of harsh, geometric runes pulse across the screen, and a voice—monotone and metallic—echoes through the room: 'Intrusion detected. Thermal shock recorded. Initiating Caretaker Protocol: Phase Two.'
+
+From the shadows of the ceiling, you hear the sound of three more rhythmic *clink-clink-clinks*. (Ool-Goth Sentinel Stats: AC 15, HP 22, Pulse Beam +5 to hit, 1d8+3 force).
+
+What do you do?
+PLAYER: "my God when is this gonna end"  i then cast another Ray of frost on the thing
+GM: The three mechanical centipedes drop from the ceiling, hitting the matte-black floor with a synchronized, heavy clang. Their crystalline eyes pulse from a calm amber to a flickering, hostile crimson as they begin to fan out, encircling you and the central table. Krev lets out a strangled yelp and retreats as far as the curved walls allow, his knuckles white as he grips his rusted chisel.
+
+'Phase Two?!' Krev screams over the sound of whirring gears. 'I'm a scavenger, HALP, not an army! Do something before they turn us into soot!'
+
+You snap your fingers, channeling your frustration into a bolt of pure, supernatural cold. The beam of frost lances through the ozone-thick air, striking the lead Sentinel just as it begins to charge its internal pulse-emitter. The ice blooms instantly across its segmented brass carapace, freezing its joints and clouding its glowing red eye.
+
+(Ool-Goth Sentinel 1 Stats: AC 15, HP 14/22, Pulse Beam +5 to hit, 1d8+3 force - Speed reduced by 10ft).
+(Ool-Goth Sentinel 2 Stats: AC 15, HP 22, Pulse Beam +5 to hit, 1d8+3 force).
+(Ool-Goth Sentinel 3 Stats: AC 15, HP 22, Pulse Beam +5 to hit, 1d8+3 force).
+
+The other two Sentinels are unhindered, their segments clacking as they coil their bodies, aiming their crystalline eyes at you. What do you do?
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d8([4]) + 3 = **7** cold damage!
+[SYSTEM] 🎲 Spell Attack Check (DC 15). Roll: 16. Result: Success. The Ray of Frost strikes the lead Sentinel squarely in its ocular crystal. The impact deals 8 cold damage and leaves its movements sluggish and uncoordinated as ice seizes its inner clockwork.
+PLAYER: Gal how many spell slot do i have left
+GM: GAL: You currently have **2 out of 3** Level 1 spell slots remaining. As a Level 2 Wizard, your maximum capacity increased to 3 slots after your Long Rest. You consumed one slot earlier to cast *Burning Hands* against the first Sentinel, but your Cantrips—like *Ray of Frost*—remain free to use without limit.
+
+Back in the laboratory, the situation is escalating. The first Sentinel is covered in frost, its mechanical joints grinding as it struggles to track your movement (Sentinel 1: HP 15/22). Meanwhile, Sentinels 2 and 3 have finished coiling their segmented bodies, their crystalline eyes glowing with a harsh, concentrated crimson light as they prepare to fire their pulse beams. 
+
+Krev is huddled behind a massive brass lens, his eyes wide. 'They're locking on, HALP! Use that magic or we're both going to be part of the floor scrap!'
+
+(Ool-Goth Sentinel 1: HP 15/22, Slowed)
+(Ool-Goth Sentinel 2: HP 22/22)
+(Ool-Goth Sentinel 3: HP 22/22)
+
+What do you do?
+PLAYER: I try to Dodge any attack coming my way and then I cast burning hand on all three of them
+GM: You dive between two massive gimbaled lenses, the black magnetic dust on your boots sparking against the floor as you scramble for a better angle. The two active Sentinels discharge their pulse beams—streaks of shimmering force that whistle past your head and shatter a nearby crystalline canister. 
+
+Before they can recalibrate, you spring forward and snap your palms together. A massive, 15-foot fan of brilliant orange-and-blue flame erupts, engulfing the three mechanical centipedes in a roar of thermal shock. The laboratory air screams as it expands, the smell of ozone replaced by the stench of melting ancient brass and scorched oil. Krev shields his eyes, shouting over the roar of the fire. 'Give 'em hell, HALP!'
+
+The lead sentinel, already sluggish from your frost, is caught fully in the blast. Its segments glow red-hot and start to buckle. The third sentinel is thrown back against the wall, its ocular crystal cracking under the heat. The second one, however, manages to tuck into a tight coil, shielding its vital internal gears from the worst of the inferno.
+
+(Ool-Goth Sentinel 1: HP 3/22, Critical Condition)
+(Ool-Goth Sentinel 2: HP 16/22, Damaged)
+(Ool-Goth Sentinel 3: HP 10/22, Heavily Damaged)
+[SYSTEM] 🎲 ENEMY ROLL - Ool-Goth Sentinel (Dexterity Save): Roll 7 + 2 = 9 vs DC 13. Result: FAILURE. The sentinels fail to evade the spreading cone of fire. Sentinel 1 and 3 take 12 fire damage; Sentinel 2 takes 6 fire damage on a partial save. Their brass carapaces are blackened and smoking.
+[SYSTEM] 📉 Spell Slot Consumed: Level 1
+PLAYER: I cast ray of frost to slow down sentinel 2, then i get closer to sentinel 1
+GM: You lunge through the swirling black smoke and the smell of toasted brass, closing the distance to the critically damaged Sentinel 1. As you move, you flick your wrist toward the second centipede. A jagged bolt of blue-white frost lances across the lab, slamming into Sentinel 2’s midsection. The impact creates a crystalline web of ice that locks its rotating gears, forcing its segments to grind with a heavy, metallic groan. 
+
+You are now standing directly over Sentinel 1. The machine is a mess of blackened plates and leaking hydraulic fluid, its red eye flickering weakly as it tries to track your presence in its proximity. Krev watches from behind the gimbal, his knuckles white. 'Careful, HALP! Those things can still self-destruct if they're cornered!'
+
+(Ool-Goth Sentinel 1: AC 15, HP 3, Critical Condition - Melee Range)
+(Ool-Goth Sentinel 2: AC 15, HP 11, Speed Reduced - 15ft away)
+(Ool-Goth Sentinel 3: AC 15, HP 10, Heavily Damaged - 20ft away)
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d8([7]) + 3 = **10** cold damage!
+[SYSTEM] 🎲 Spell Attack Check (DC 15). Roll: 17. Result: Success. The frost bolt strikes Sentinel 2 squarely in its core, dealing 5 cold damage. The freezing energy seizes its clockwork, significantly slowing its response time.
+PLAYER: "Seriously? Youre telling me this now?" I throw a serrated shank onto the gravely injured sentinel, i then switch my attention the the 3rd sentinel
+GM: You whip the jagged metal shank with a practiced motion, the blade spinning through the haze of ozone and smoke. It strikes the lead sentinel right in its damaged ocular crystal with a sharp *clink*. The machine's internal amber light flares one last time before dying out completely, its segments clattering to the floor as a lifeless heap of blackened brass. 
+
+Krev lets out a frantic cheer from behind the brass lens. 'One down! But the other two are coiling for another shot, HALP!' 
+
+You immediately pivot, your eyes locking onto the third sentinel 20 feet away. Its crystalline eye is glowing a deep, angry crimson, the air around it beginning to hum as it charges a pulse beam. Sentinel 2, though frozen in rime, is also grinding its gears, trying to reorient itself toward you. 
+
+(Sentinel 2 Stats: AC 15, HP 11, Pulse Beam +5 to hit, 1d8+3 force - *Speed reduced*)
+(Sentinel 3 Stats: AC 15, HP 10, Pulse Beam +5 to hit, 1d8+3 force)
+(Proficiency +2 Applied)
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d4([1]) + 3 = **4** piercing damage!
+[SYSTEM] 🎲 Attack Check (DC 15). Roll: 18. Result: Success. The shank buries itself deep into the sentinel's core. The machine's light flickers and dies as its internal gears seize up permanently.
+[SYSTEM] 📝 Updates: +50 XP
+PLAYER: Gal how many spell slots i have left
+GM: Hello, HALP! GAL here. Let's check your internal arcane reservoir. 
+
+Since waking up from your long rest at Level 2, you have a maximum of **3 Level 1 spell slots**. Here is how you've used them in this chamber:
+
+1. **Slot #1:** Used to cast *Burning Hands* on the first Ool-Goth Sentinel.
+2. **Slot #2:** Used to cast *Burning Hands* in that massive blast against all three Sentinels.
+
+This leaves you with **1 Level 1 spell slot** remaining. Your Cantrips (*Ray of Frost*, *Prestidigitation*, *Mending*) are still free to use as much as you like.
+
+Back in the laboratory, the smoke is thick with the scent of ozone and scorched brass. Sentinel 1 is a lifeless pile of scrap at your feet. However, the air is vibrating with a dangerous, high-pitched hum. Sentinel 2 (11/22 HP) is struggling against the frost on its joints but has its eye locked on you. Sentinel 3 (10/22 HP) is winding up its pulse beam, its segments rattling as it prepares to fire.
+
+Krev peeks over the brass lens, his eyes wide. 'One more slot, HALP? Make it count, because those two aren't looking to talk!'
+
+What do you do?
+PLAYER: I try to cast Ray of frost to sentinel 3 before it can shoot me
+GM: You snap your wrist toward the third sentinel just as its crystalline eye reaches a blinding peak of crimson light. The bolt of supernatural frost lances through the swirling ozone, striking the machine's emitter with a violent crackle of freezing energy. The sentinel's high-pitched hum turns into a discordant screech as the ice seizes its internal capacitors, causing the intended pulse beam to fizzle out into a spray of harmless sparks.
+
+'Look out!' Krev screams, ducking lower behind the brass gimbal.
+
+Sentinel 2, despite the rime still coating its joints, manages to swivel its segmented body. It doesn't wait for a perfect lock. It discharges a bolt of shimmering translucent force. You try to twist away, but the laboratory is cramped; the beam catches you squarely in the shoulder, the impact feeling like a hammer blow from an invisible giant. You are thrown back against the central table, the breath leaving your lungs as the silver-filigree cylinder rolls dangerously close to the edge.
+
+(Ool-Goth Sentinel 2: AC 15, HP 11, Pulse Beam +4 to hit, 1d8+3 force - *Slowed*)
+(Ool-Goth Sentinel 3: AC 15, HP 4, Pulse Beam +4 to hit, 1d8+3 force - *Slowed*)
+
+You are bloodied and the air is thick with the smell of scorched ozone. The two machines are damaged, but their eyes are already cycling back to red.
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d8([6]) + 3 = **9** cold damage!
+[SYSTEM] 🎲 Spell Attack Check (DC 15). Roll: 14. Result: Success. The frost slams into Sentinel 3's ocular lens, dealing 6 cold damage and freezing its firing mechanism. However, Sentinel 2 hits you with a pulse beam for 6 force damage.
+PLAYER: "wow that hurts" i then throw a shank to finish of sentinel 3 and then cast Ray of frost to sentinel 2
+GM: You grunt in pain as the force beam singes your shoulder, but the 'Reset' training has taught you to turn agony into focus. You reach to your belt, snatching a jagged piece of scrap metal. With a sharp flick of your wrist, you send the shank spinning through the haze. It strikes Sentinel 3’s cracked ocular lens with pinpoint accuracy, shattering the crystal. The machine emits a dying, high-pitched whine before its segments go limp, clattering onto the black floor.
+
+Without missing a beat, you pivot toward the last remaining threat. You channel the lingering chill in the air into a concentrated beam of blue-white light. The *Ray of Frost* slams into Sentinel 2’s midsection, encasing its remaining gears in a thick layer of supernatural ice. The machine’s mechanical hiss is muffled by the rime, its movements becoming agonizingly slow as it tries to recalibrate its pulse-emitter.
+
+Krev peeks out from behind the gimbal, his jaw dropping as he looks from the pile of scrap to the frozen centipede. 'Two down, one to go! Finish that bucket of bolts before it thaws!'
+
+The laboratory is a graveyard of ancient brass. Sentinel 2 is the only thing left moving, and its crimson eye is flickering weakly through the frost.
+
+(Ool-Goth Sentinel 2: AC 15, HP 5, Pulse Beam +5 to hit, 1d8+3 force - *Slowed*)
+(Proficiency +2 Applied)
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d4([4]) + 5 = **9** piercing damage!
+[SYSTEM] 🎲 Attack Check (DC 15). Roll: 16. Result: Success. The shank pierces the sentinel's core, causing a small electrical explosion that shuts the machine down permanently.
+[SYSTEM] 📝 Updates: +100 XP
+PLAYER: I used my staff to bonk the last sentinel
+GM: You step through the swirling ozone and frost, your boots crunching on the shattered remains of the first two sentinels. The final machine tries to swivel its segmented body toward you, its ocular crystal sputtering with a weak, dying light. You grip your quarterstaff with both hands and bring it down in a heavy overhead arc. 
+
+Krev winces as the wood makes contact with the ancient brass. The lab falls into a heavy, ringing silence as the last of the Ool-Goth guardians collapses, its internal mechanisms silenced forever. Krev slowly creeps out from behind the brass lens, poking one of the blackened metal segments with his boot. 'Dead. Properly dead this time,' he breathes, wiping a mix of sweat and magnetic dust from his face.
+
+He looks at you, his milky eye lingering on the blood soaking your shoulder. 'You’re a mess, HALP, but you’ve got the prize.' He nods toward the central table where the silver-filigree cylinder sits, its resonant hum vibrating through the air like a purring predator. The holographic map above it continues to pulse, the red icon for the 'Flux-Battery' on the third level flashing urgently.
+(Proficiency +2 Applied)
+[SYSTEM] ⚔️ HIT! Damage Roll: 1d6([6]) + 5 = **11** bludgeoning damage!
+[SYSTEM] 🎲 Attack Check (DC 15). Roll: 15. Result: Success. The heavy wood of your staff slams into the frosted brass carapace with a resounding CRACK. The sentinel's internal gears shatter under the impact, and the machine goes limp, its red light fading into nothingness.
+[SYSTEM] 📝 Updates: +50 XP

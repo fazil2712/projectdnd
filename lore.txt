@@ -12,3 +12,12 @@
 - Void-Clipper: A type of interdimensional vessel from a realm called Zephyr-Reach, known for its bioluminescent power sources.
 - Flux-Energy: A volatile, bioluminescent liquid used to power interdimensional vessels; highly visible to automated sensors.
 - Flux-Energy: A volatile, bioluminescent liquid used to power interdimensional vessels; highly visible to automated sensors.
+- The Shattered Spire: An ancient observation tower from the world of Ool-Goth, currently used as a shielded hideout.
+- The Shattered Spire's Null-Field: An ancient Ool-Goth defense mechanism that disables automated drones within its perimeter.
+- The Shattered Spire's Null-Field: An ancient Ool-Goth defense mechanism that disables automated drones within its perimeter.
+- The Shattered Spire's Null-Field: An ancient Ool-Goth defense mechanism that disables automated drones within its perimeter.
+- The Spire's Caretakers: Rumored mechanical sentinels from the world of Ool-Goth that guard the upper reaches of the Shattered Spire.
+- Ool-Goth Sentinels: Ancient, centipede-like mechanical guardians that protect the Spire's upper reaches.
+- Ool-Goth Caretakers: Mechanical sentinels that are vulnerable to extreme thermal shock.
+- Ool-Goth Resonance-Cylinder: A silver device used by the ancient Ool-Goth to stabilize volatile Flux-Energy.
+- Ool-Goth Resonance-Cylinder: A silver device used to stabilize volatile Flux-Energy.
