@@ -1,0 +1,48 @@
+{
+  "name": "AHALP",
+  "ac": 10,
+  "race": "Human",
+  "class": "Wizard",
+  "backstory": "a wizard who has reached the pinnacle of magic, then get rebirthed to the future by uknown means and lost all his memories, his old's self name is still feared even tho people tought he was dead or gone for good. now embarking a new journey as a new person",
+  "world_setting": "standard dnd \"dragonlance\" world settingn",
+  "level": 1,
+  "xp": 0,
+  "max_xp": 300,
+  "hp": 9,
+  "max_hp": 9,
+  "gp": 10,
+  "sp": 10,
+  "cp": 10,
+  "attribute_points": 0,
+  "attributes": {
+    "Cha": 9,
+    "Con": 16,
+    "Dex": 9,
+    "Int": 16,
+    "Str": 16,
+    "Wis": 9
+  },
+  "features": [],
+  "proficiencies": [
+    "Arcana",
+    "History"
+  ],
+  "weapons": [
+    {
+      "name": "Quarterstaff",
+      "damage": "1d6",
+      "damage_type": "bludgeoning",
+      "properties": [
+        "versatile"
+      ]
+    }
+  ],
+  "armors": [],
+  "inventory": [
+    "Spellbook",
+    "component pouch",
+    "scholar's pack"
+  ],
+  "spells": null,
+  "slots_used": {}
+}

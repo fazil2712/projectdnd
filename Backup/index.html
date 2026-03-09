@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Friends & Fables Clone</title>
+    <style>
+        /* --- GLOBAL STYLES --- */
+        body {
+            background-color: #131314;
+            color: #E3E3E3;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- SIDEBAR --- */
+        #sidebar {
+            width: 250px;
+            background-color: #0E0E0F;
+            border-right: 1px solid #3C4043;
+            display: none; /* Hidden until char created */
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .brand {
+            color: #E3E3E3;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .menu-item {
+            color: #9AA0A6;
+            padding: 15px;
+            cursor: pointer;
+            border-radius: 8px;
+            margin-bottom: 5px;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .menu-item:hover {
+            background-color: #1F1F21;
+            color: #E3E3E3;
+        }
+
+        .menu-item.active {
+            background-color: #2D2E30;
+            color: #8AB4F8; /* Google Blue */
+        }
+
+        /* --- MAIN CONTENT AREA --- */
+        #main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        /* --- VIEW 1: THE CHAT (Play) --- */
+        #play-view {
+            display: none;
+            flex-direction: column;
+            height: 100%;
+            width: 100%;
+        }
+
+        #chat-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 40px 10%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .message {
+            max-width: 70%;
+            padding: 20px;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 16px;
+        }
+
+        .user-msg { align-self: flex-end; background-color: #3C4043; border-bottom-right-radius: 4px; }
+        .ai-msg { align-self: flex-start; background-color: #1E1F20; border-bottom-left-radius: 4px; }
+        .ai-name { font-weight: bold; color: #8AB4F8; margin-bottom: 8px; display: block; font-size: 14px; }
+
+        #input-area {
+            background-color: #1E1F20;
+            padding: 20px 10%;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            border-top: 1px solid #3C4043;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            background-color: #2D2E30;
+            border: 1px solid #3C4043;
+            color: white;
+            padding: 15px;
+            border-radius: 24px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            background-color: #8AB4F8;
+            border: none;
+            color: #131314;
+            padding: 15px 30px;
+            border-radius: 24px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        /* --- VIEW 2: CHARACTER SHEET --- */
+        #sheet-view {
+            display: none;
+            padding: 40px;
+            overflow-y: auto;
+            width: 100%;
+        }
+
+        /* ... existing #sheet-view style ... */
+        
+        /* NEW: Wrapper to constrain the width */
+        .sheet-container {
+            max-width: 800px; /* Limits the width so it doesn't stretch */
+            width: 90%;      /* Takes full width up to the max */
+            margin: 0 auto; /*<--- UNCOMMENT THIS LINE if you want it perfectly centered */
+        }
+
+        .sheet-header {
+            border-bottom: 2px solid #3C4043;
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .sheet-header h1 { margin: 0; font-size: 36px; color: #E3E3E3; }
+        .sheet-header p { color: #9AA0A6; margin-top: 10px; font-size: 18px; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background-color: #1E1F20;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #3C4043;
+            text-align: center;
+        }
+
+        .stat-value { font-size: 32px; font-weight: bold; color: #8AB4F8; display: block; }
+        .stat-label { color: #9AA0A6; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; }
+
+        .list-section {
+            background-color: #1E1F20;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #3C4043;
+        }
+
+        .list-section h3 { margin-top: 0; color: #8AB4F8; border-bottom: 1px solid #3C4043; padding-bottom: 10px; }
+        .list-section ul { list-style: none; padding: 0; }
+        .list-section li { padding: 8px 0; border-bottom: 1px solid #2D2E30; color: #E3E3E3; }
+
+        /* --- CREATOR OVERLAY --- */
+        #creator-screen {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background-color: #131314;
+            z-index: 99;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .stat-modifier {
+            font-size: 0.6em;      /* Make it smaller */
+            color: #9AA0A6;        /* Make it a subtle gray */
+            margin-left: 5px;      /* Give it some space */
+            vertical-align: middle; /* Align it nicely */
+            font-weight: normal;   /* Not bold like the main number */
+        }
+        
+/* --- VITALS BARS (HP & XP) --- */
+        .vitals-section {
+            margin-bottom: 30px;
+            background-color: #1E1F20;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid #3C4043;
+        }
+
+        .bar-container {
+            margin-bottom: 20px;
+        }
+
+        .bar-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-weight: bold;
+            font-size: 14px;
+            color: #E3E3E3;
+        }
+
+        .bar-track {
+            background-color: #2D2E30;
+            height: 12px;
+            border-radius: 6px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 0.5s ease-out;
+        }
+
+        /* Colors matching the reference */
+        .hp-fill { background-color: #d93025; box-shadow: 0 0 10px rgba(217, 48, 37, 0.4); } /* Red */
+        .xp-fill { background-color: #8AB4F8; box-shadow: 0 0 10px rgba(138, 180, 248, 0.4); } /* Blue */
+
+        .sub-text {
+            font-size: 12px;
+            color: #9AA0A6;
+            margin-top: 4px;
+            text-align: right;
+        }
+        
+        /* Add this near your other input styles */
+        textarea.char-input {
+            width: 100%;
+            padding: 12px;
+            background: #2D2E30;
+            border: 1px solid #3C4043;
+            border-radius: 8px;
+            color: white;
+            box-sizing: border-box;
+            resize: vertical;
+            font-family: inherit; /* Matches the rest of the font */
+            min-height: 80px;
+        }
+        
+        /* --- POINT BUY STYLES --- */
+        .point-buy-section {
+            background: #2D2E30;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            border: 1px solid #3C4043;
+        }
+        .pb-header {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #9AA0A6;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+        .pb-remaining { color: #FDD663; } /* Gold color for points */
+        
+        .pb-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr; /* Two columns */
+            gap: 10px 20px;
+        }
+        .pb-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .pb-label { font-size: 14px; color: #E3E3E3; font-weight: 500; }
+        
+        .pb-controls {
+            display: flex;
+            align-items: center;
+            background: #131314;
+            border-radius: 6px;
+            padding: 2px;
+        }
+        .pb-btn {
+            width: 24px;
+            height: 24px;
+            background: #3C4043;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .pb-btn:hover { background: #5F6368; }
+        .pb-btn:disabled { opacity: 0.3; cursor: not-allowed; }
+        
+        .pb-val {
+            width: 30px;
+            text-align: center;
+            font-weight: bold;
+            color: #8AB4F8;
+            font-size: 14px;
+        }
+        /* --- SHEET TABS --- */
+        .sheet-tabs {
+            display: flex;
+            border-bottom: 1px solid #3C4043;
+            margin-bottom: 20px;
+        }
+        .sheet-tab {
+            padding: 10px 20px;
+            color: #9AA0A6;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            font-weight: 500;
+        }
+        .sheet-tab:hover { color: #E3E3E3; }
+        .sheet-tab.active {
+            color: #8AB4F8;
+            border-bottom: 2px solid #8AB4F8;
+        }
+        
+        .tab-content { display: none; }
+        .tab-content.active { display: block; }
+
+        /* Currency Styling */
+        .currency-row {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .coin {
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .coin-gp { color: #FDD663; }
+        .coin-sp { color: #E8EAED; }
+        .coin-cp { color: #E67C73; }
+
+        /* --- SPELLBOOK UI --- */
+        .spell-dashboard {
+            display: flex; gap: 20px; margin-bottom: 20px;
+        }
+        .spell-panel {
+            background-color: #0E0E0F; padding: 20px; border-radius: 12px;
+            border: 1px solid #3C4043; flex: 1; display: flex; flex-direction: column;
+        }
+        .spell-panel h3 { margin: 0 0 15px 0; font-size: 16px; color: #E3E3E3; }
+        .slot-container { display: flex; gap: 10px; }
+        .slot-box {
+            background-color: #1E1F20; border: 1px solid #3C4043; border-radius: 8px;
+            padding: 10px; text-align: center; min-width: 60px;
+        }
+        .slot-title { color: #9AA0A6; font-size: 12px; display: block; margin-bottom: 5px; }
+        .slot-value { color: #FDD663; font-size: 20px; font-weight: bold; }
+        
+        .limit-text { text-align: center; font-size: 18px; color: #E3E3E3; font-weight: bold; margin-top: auto;}
+        .limit-sub { display: block; font-size: 12px; color: #9AA0A6; font-weight: normal; margin-bottom: 5px; }
+        
+        .spell-card {
+            background-color: #1E1F20; border: 1px solid #3C4043; border-radius: 8px;
+            padding: 15px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;
+        }
+        .spell-info h4 { margin: 0 0 5px 0; color: #E3E3E3; font-size: 16px; }
+        .spell-tag { background: #137333; color: white; padding: 2px 6px; border-radius: 4px; font-size: 11px; margin-right: 8px; }
+        .spell-desc { color: #9AA0A6; font-size: 13px; margin: 0; }
+        
+        .spell-action-btn {
+            background-color: #2D2E30; border: 1px solid #3C4043; color: #E3E3E3;
+            padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 13px;
+        }
+        .spell-action-btn:hover { background-color: #3C4043; }
+        .spell-action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-cast { border-color: #8AB4F8; color: #8AB4F8; }
+
+        .creator-box { background: #1E1F20; padding: 40px; border-radius: 24px; width: 400px; border: 1px solid #3C4043; text-align: center; }
+        .creator-box h1 { color: #8AB4F8; margin-top: 0; }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        select, input.char-input { width: 100%; padding: 12px; background: #2D2E30; border: 1px solid #3C4043; border-radius: 8px; color: white; box-sizing: border-box; }
+        .start-btn { width: 100%; padding: 15px; font-size: 18px; margin-top: 10px; }
+
+    </style>
+</head>
+<body>
+
+    <div id="creator-screen">
+        <div class="creator-box">
+            <h1>Create Your Hero</h1>
+            
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <div class="form-group" style="flex: 2; margin-bottom: 0;">
+                    <label style="color:#aaa; font-size: 12px;">Name</label>
+                    <input type="text" id="charName" class="char-input" placeholder="Aragorn" style="padding: 8px;">
+                </div>
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <label style="color:#aaa; font-size: 12px;">Race</label>
+                    <select id="charRace" style="padding: 8px;"><option>Human</option><option>Elf</option><option>Dwarf</option><option>Orc</option><option>DragonBorn</option><option>Gnome</option></select>
+                </div>
+                <div class="form-group" style="flex: 1; margin-bottom: 0;">
+                    <label style="color:#aaa; font-size: 12px;">Class</label>
+                    <select id="charClass" style="padding: 8px;"><option>Fighter</option><option>Wizard</option><option>Rogue</option><option>Cleric</option><option>Warlock</option></select>
+                </div>
+            </div>
+
+            <div class="point-buy-section">
+                <div class="pb-header">
+                    <span>Base Stats</span>
+                    <span class="pb-remaining">Points: <span id="pb-points">27</span>/27</span>
+                </div>
+                <div class="pb-grid" id="pb-container">
+                    </div>
+            </div>
+
+            <div class="form-group">
+                <label style="color:#aaa; font-size: 12px;">Backstory</label>
+                <textarea id="charBackstory" class="char-input" maxlength="1000" placeholder="My village was destroyed..." style="min-height: 60px;"></textarea>
+            </div>
+
+            <div class="form-group">
+                <label style="color:#aaa; font-size: 12px;">World Setting (Theme/Genre)</label>
+                <textarea id="charSetting" class="char-input" maxlength="500" placeholder="e.g. A grimdark low-magic medieval world, or a steampunk city in the sky..." style="min-height: 40px;"></textarea>
+            </div>
+            
+            <button class="start-btn" onclick="createCharacter()">Begin Adventure</button>
+        </div>
+    </div>
+
+    <div id="sidebar">
+        <div class="brand">AAAA's  DUNGEON</div>
+        
+        <div class="menu-item active" id="btn-play" onclick="switchTab('play')">Play</div>
+        <div class="menu-item" id="btn-sheet" onclick="switchTab('sheet')">Character Sheet</div>
+
+        <div class="menu-item" onclick="resetGame()" style="margin-top: auto; color: #ff6b6b; border: 1px solid #ff6b6b33; text-align: center;">
+            Start New Game
+        </div>
+    </div>
+
+    <div id="main-content">
+        
+        <div id="play-view">
+            <div id="chat-container"></div>
+            
+            <div id="dice-overlay" style="display:none; background: rgba(0,0,0,0.85); position: absolute; top:0; left:0; width:100%; height:100%; z-index: 100; flex-direction: column; align-items: center; justify-content: center; backdrop-filter: blur(2px);">
+                <div style="background: #1E1F20; padding: 30px; border-radius: 20px; border: 2px solid #3C4043; text-align: center; width: 90%; max-width: 380px; box-shadow: 0 10px 25px rgba(0,0,0,0.5);">
+                    <h2 id="dice-skill-name" style="color: #E3E3E3; margin: 0 0 10px 0; font-size: 24px;">Skill Check</h2>
+                    <p id="dice-dc" style="color: #9AA0A6; margin: 0 0 25px 0; font-weight: 500;">Difficulty Class (DC): --</p>
+                    
+                    <div id="dice-anim-box" style="font-size: 72px; font-weight: 800; color: #8AB4F8; height: 100px; display: flex; align-items: center; justify-content: center; margin-bottom: 25px; text-shadow: 0 0 10px rgba(138, 180, 248, 0.3);">
+                        <span id="dice-value">?</span>
+                    </div>
+
+                    <button id="btn-roll" onclick="performDiceRoll()" style="width: 100%; font-size: 18px; background-color: #8AB4F8; color: #131314; border: none; padding: 16px; border-radius: 12px; cursor: pointer; font-weight: bold; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px;">
+                        Roll <span id="dice-type">1d20</span>
+                    </button>
+                </div>
+            </div>
+            <div id="input-area">
+                <input type="text" id="user-input" placeholder="What do you do?" autocomplete="off">
+                <button id="send-btn" onclick="sendMessage()">Send</button>
+                <span id="loading-indicator" style="display:none; color:#888;">Thinking...</span>
+            </div>
+        </div>
+
+    <div id="sheet-view">
+        <div class="sheet-container">
+            
+            <div class="sheet-header">
+                <h1 id="cs-name">Character Name</h1>
+                <p id="cs-subtitle">Level 1 Human Fighter</p>
+                
+                <div class="sheet-tabs">
+                    <div class="sheet-tab active" onclick="openSheetTab('stats')">Stats</div>
+                    <div class="sheet-tab" onclick="openSheetTab('inventory')">Inventory</div>
+                    <div class="sheet-tab" onclick="openSheetTab('spells')">Spells</div>
+                </div>
+            </div>
+
+            <div id="tab-stats" class="tab-content active">
+                <div class="vitals-section">
+                    <div class="bar-container">
+                        <div class="bar-header"><span>HP</span><span id="cs-hp-text">10/10</span></div>
+                        <div class="bar-track"><div id="cs-hp-bar" class="bar-fill hp-fill" style="width: 100%;"></div></div>
+                    </div>
+                    <div class="bar-container" style="margin-bottom:0;">
+                        <div class="bar-header"><span>XP</span><span id="cs-xp-text">0/300</span></div>
+                        <div class="bar-track"><div id="cs-xp-bar" class="bar-fill xp-fill" style="width: 0%;"></div></div>
+                    </div>
+                </div>
+
+                <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr);">
+                    <div class="stat-card">
+                        <span class="stat-value" id="cs-ac">10</span>
+                        <span class="stat-label">Armor Class</span>
+                    </div>
+                    <div class="stat-card">
+                        <div class="currency-row">
+                            <div class="coin coin-gp"><span id="cs-gp">0</span> GP</div>
+                            <div class="coin coin-sp"><span id="cs-sp">0</span> SP</div>
+                            <div class="coin coin-cp"><span id="cs-cp">0</span> CP</div>
+                        </div>
+                        <span class="stat-label" style="margin-top:5px; display:block;">Wealth</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card"><span class="stat-value" id="cs-str">10</span><span class="stat-label">STR</span></div>
+                    <div class="stat-card"><span class="stat-value" id="cs-dex">10</span><span class="stat-label">DEX</span></div>
+                    <div class="stat-card"><span class="stat-value" id="cs-con">10</span><span class="stat-label">CON</span></div>
+                    <div class="stat-card"><span class="stat-value" id="cs-int">10</span><span class="stat-label">INT</span></div>
+                    <div class="stat-card"><span class="stat-value" id="cs-wis">10</span><span class="stat-label">WIS</span></div>
+                    <div class="stat-card"><span class="stat-value" id="cs-cha">10</span><span class="stat-label">CHA</span></div>
+                </div>
+            </div>
+
+            <div id="tab-inventory" class="tab-content">
+                <div class="list-section">
+                    <h3>Equipment</h3>
+                    <ul id="cs-inventory"></ul>
+                </div>
+            </div>
+
+            <div id="tab-spells" class="tab-content">
+                <div class="spell-dashboard">
+                    <div class="spell-panel" style="flex: 2;">
+                        <h3>Spell Slots</h3>
+                        <div class="slot-container" id="ui-spell-slots"></div>
+                    </div>
+                    <div class="spell-panel">
+                        <span class="limit-sub">Cantrips Known</span>
+                        <span class="limit-text" id="ui-cantrip-count">0/0</span>
+                    </div>
+                    <div class="spell-panel">
+                        <span class="limit-sub">Spells Known</span>
+                        <span class="limit-text" id="ui-spell-count">0/0</span>
+                    </div>
+                </div>
+
+                <div class="sheet-tabs" style="margin-bottom: 15px; border:none;">
+                    <button class="spell-toggle-btn active" id="btn-known-spells" onclick="toggleSpellView('known')" style="background:none; border:none; color:#8AB4F8; font-weight:bold; cursor:pointer; margin-right:15px;">📖 Known</button>
+                    <button class="spell-toggle-btn" id="btn-all-spells" onclick="toggleSpellView('all')" style="background:none; border:none; color:#9AA0A6; font-weight:bold; cursor:pointer;">Library</button>
+                </div>
+
+                <div id="spell-list-container"></div>
+            </div>
+
+        </div> 
+    </div>
+
+<script>
+    // --- ELEMENT REFERENCES ---
+    const creatorScreen = document.getElementById("creator-screen");
+    const sidebar = document.getElementById("sidebar");
+    const playView = document.getElementById("play-view");
+    const sheetView = document.getElementById("sheet-view");
+    const chatContainer = document.getElementById("chat-container");
+    const diceOverlay = document.getElementById("dice-overlay");
+
+    // --- GLOBAL STATE ---
+    // We need to temporarily store the outcome predetermined by the AI
+    let pendingDiceResult = null;
+    let pendingConsequence = "";
+
+    // --- INITIALIZATION ---
+    window.onload = async function() {
+        try {
+            const res = await fetch('/get_character');
+            const char = await res.json();
+
+            if (char.name && char.name !== "Unknown") {
+                // RESUME GAME
+                creatorScreen.style.display = "none";
+                sidebar.style.display = "flex";
+                playView.style.display = "flex";
+                document.getElementById('btn-play').classList.add('active');
+                loadHistory();
+            } else {
+                // NEW GAME
+                creatorScreen.style.display = "flex";
+                sidebar.style.display = "none";
+                playView.style.display = "none";
+            }
+        } catch (e) {
+            console.error("Connection error:", e);
+        }
+    };
+
+    // --- CORE FUNCTIONS ---
+
+    async function sendMessage() {
+        const input = document.getElementById("user-input");
+        const btn = document.getElementById("send-btn");
+        const indicator = document.getElementById("loading-indicator");
+        const text = input.value.trim();
+        
+        if (!text) return;
+
+        addMessageToUI(text, true);
+        input.value = "";
+        input.disabled = true;
+        btn.disabled = true;
+        indicator.style.display = "inline";
+
+        try {
+            const res = await fetch("/chat", {
+                method: "POST",
+                body: JSON.stringify({ message: text })
+            });
+            
+            // NEW: Parse the full response object
+            const responseObj = await res.json();
+            const turn = responseObj.turn;
+
+            // 1. Always display the setup narrative first
+            if (turn.narrative) {
+                addMessageToUI(turn.narrative, false);
+            }
+
+            // 2. Check if a dice roll is required
+            if (turn.dice_roll) {
+                // Store the pre-determined result and consequence for later
+                pendingDiceResult = turn.dice_roll;
+                pendingConsequence = turn.dice_roll.consequence;
+                
+                // Trigger the UI overlay. Input remains disabled.
+                triggerDiceRollUI(turn.dice_roll);
+            } else {
+                // No roll needed. The turn is complete.
+                // Re-enable input and refresh character sheet.
+                input.disabled = false;
+                btn.disabled = false;
+                input.focus();
+                await loadCharacterSheet();
+            }
+
+        } catch (e) {
+            console.error(e);
+            addMessageToUI("Error reaching GM.", false);
+            // In case of error, re-enable input
+            input.disabled = false;
+            btn.disabled = false;
+        } finally {
+            indicator.style.display = "none";
+        }
+    }
+
+    // --- NEW DICE ROLL FUNCTIONS ---
+
+    function triggerDiceRollUI(diceData) {
+        // Populate the overlay with data from the server
+        document.getElementById("dice-skill-name").innerText = diceData.skill;
+        document.getElementById("dice-dc").innerText = `Difficulty Class (DC): ${diceData.dc}`;
+        document.getElementById("dice-type").innerText = diceData.die_type;
+        document.getElementById("dice-value").innerText = "?";
+        document.getElementById("dice-value").style.color = "#8AB4F8"; // Reset color
+        
+        const btnRoll = document.getElementById("btn-roll");
+        btnRoll.disabled = false;
+        btnRoll.style.backgroundColor = "#8AB4F8";
+        btnRoll.style.color = "#131314";
+        btnRoll.innerText = `Roll ${diceData.die_type}`;
+        btnRoll.style.cursor = "pointer";
+
+        // Show the overlay
+        diceOverlay.style.display = "flex";
+    }
+
+    async function performDiceRoll() {
+        const btnRoll = document.getElementById("btn-roll");
+        const diceValueDisplay = document.getElementById("dice-value");
+        
+        // Disable button during animation
+        btnRoll.disabled = true;
+        btnRoll.innerText = "Rolling...";
+        btnRoll.style.backgroundColor = "#555";
+        btnRoll.style.color = "#aaa";
+        btnRoll.style.cursor = "default";
+
+        // Simple animation: flash random numbers rapidly
+        let frames = 0;
+        const maxFrames = 15; // Run for about 0.75 seconds
+        
+        const animInterval = setInterval(() => {
+            // Show a random number for the effect
+            diceValueDisplay.innerText = Math.floor(Math.random() * 20) + 1;
+            frames++;
+
+            if (frames >= maxFrames) {
+                clearInterval(animInterval);
+                finalizeDiceRoll();
+            }
+        }, 50); // Update every 50ms
+    }
+
+    async function finalizeDiceRoll() {
+        const diceValueDisplay = document.getElementById("dice-value");
+        
+        // 1. Get the values
+        const naturalRoll = pendingDiceResult.rolled_value;
+        const modifier = pendingDiceResult.modifier;
+        const total = naturalRoll + modifier;
+        const dc = pendingDiceResult.dc;
+        const isSuccess = pendingDiceResult.success;
+
+        // 2. Display the NATURAL roll first
+        diceValueDisplay.innerText = naturalRoll;
+        
+        // Color code based on Success/Fail
+        diceValueDisplay.style.color = isSuccess ? "#4CAF50" : "#F44336";
+
+        // 3. Wait a beat, then show the narrative outcome
+        await new Promise(r => setTimeout(r, 600));
+
+        // 4. Hide Overlay
+        diceOverlay.style.display = "none";
+
+        // 5. Construct the System Message with the MATH
+        // Format: [SYSTEM] Athletics Check: 15 (Roll) + 3 (Str) = 18 vs DC 15. SUCCESS.
+        
+        const modSign = modifier >= 0 ? "+" : ""; // Handle negative numbers gracefully
+        const outcomeText = isSuccess ? "SUCCESS" : "FAILURE";
+        const outcomeColor = isSuccess ? "#4CAF50" : "#F44336";
+
+        const systemDiv = document.createElement("div");
+        systemDiv.className = "message ai-msg";
+        systemDiv.style.fontFamily = "monospace";
+        systemDiv.style.backgroundColor = "#2a2b2d";
+        systemDiv.style.borderLeft = `4px solid ${outcomeColor}`; // Add a colored bar on the left
+        
+        // We use HTML to format the math neatly
+        systemDiv.innerHTML = `
+            <div style="font-weight:bold; color:#8AB4F8; margin-bottom:4px;">${pendingDiceResult.skill}</div>
+            <div style="font-size: 14px; color: #E3E3E3;">
+                <span style="color:#fff">${naturalRoll}</span> (d20) 
+                ${modSign}${modifier} (Mod) 
+                = <b>${total}</b>
+                <span style="color:#888"> vs DC ${dc}</span>
+            </div>
+            <div style="font-weight:bold; color:${outcomeColor}; margin-top:4px;">${outcomeText}</div>
+        `;
+
+        chatContainer.appendChild(systemDiv);
+        
+        // 6. Display the narrative consequence
+        addMessageToUI(pendingConsequence, false);
+
+        // 7. Cleanup
+        document.getElementById("user-input").disabled = false;
+        document.getElementById("send-btn").disabled = false;
+        document.getElementById("user-input").focus();
+        await loadCharacterSheet();
+        pendingDiceResult = null;
+        pendingConsequence = "";
+    }
+
+    // --- HELPER & EXISTING FUNCTIONS ---
+
+    function addMessageToUI(text, isUser) {
+        text = text.trim();
+        if (!text) return;
+
+        const div = document.createElement("div");
+        div.className = isUser ? "message user-msg" : "message ai-msg";
+        
+        if (!isUser) {
+            // Only replace newlines if it's NOT our special HTML block
+            let formatted = text;
+            if (!text.includes("<div style=")) {
+                formatted = text.replace(/\n/g, '<br>');
+            }
+            div.innerHTML = `<span class="ai-name">GAL</span>${formatted}`;
+        } else {
+            div.innerText = text;
+        }
+
+        chatContainer.appendChild(div);
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    // ... (Keep loadHistory, createCharacter, triggerOpeningScene, switchTab, loadCharacterSheet, resetGame, and event listeners as they were) ...
+    
+    async function loadHistory() {
+        try {
+            const res = await fetch("/get_history");
+            const data = await res.json();
+            if (data.response) {
+                const lines = data.response.split('\n');
+                let buffer = ""; let isUser = false;
+                lines.forEach(line => {
+                    if (line.startsWith("PLAYER: ")) {
+                        if (buffer) addMessageToUI(buffer, isUser);
+                        buffer = line.replace("PLAYER: ", ""); isUser = true;
+                    } else if (line.startsWith("GM: ")) {
+                        if (buffer) addMessageToUI(buffer, isUser);
+                        buffer = line.replace("GM: ", ""); isUser = false;
+                    } else { buffer += "\n" + line; }
+                });
+                if (buffer) addMessageToUI(buffer, isUser);
+            }
+        } catch (e) { console.error("Failed to load history", e); }
+    }
+
+    // --- POINT BUY LOGIC ---
+    const STAT_NAMES = ["Str", "Dex", "Con", "Int", "Wis", "Cha"];
+    const POINT_COSTS = { 8:0, 9:1, 10:2, 11:3, 12:4, 13:5, 14:7, 15:9 };
+    // Current state of base stats
+    let baseStats = { Str: 8, Dex: 8, Con: 8, Int: 8, Wis: 8, Cha: 8 };
+    const MAX_POINTS = 27;
+
+    // Initialize the UI controls when page loads
+    function initPointBuy() {
+        const container = document.getElementById("pb-container");
+        container.innerHTML = ""; // Clear existing
+        
+        STAT_NAMES.forEach(stat => {
+            container.innerHTML += `
+                <div class="pb-row">
+                    <span class="pb-label">${stat}</span>
+                    <div class="pb-controls">
+                        <button class="pb-btn" onclick="adjustStat('${stat}', -1)">-</button>
+                        <span class="pb-val" id="val-${stat}">8</span>
+                        <button class="pb-btn" onclick="adjustStat('${stat}', 1)">+</button>
+                    </div>
+                </div>
+            `;
+        });
+        updatePointBuyUI();
+    }
+
+    function adjustStat(stat, delta) {
+        const currentVal = baseStats[stat];
+        const newVal = currentVal + delta;
+
+        // 1. Check Range Limits (8 to 15)
+        if (newVal < 8 || newVal > 15) return;
+
+        // 2. Check Point Cost
+        // Calculate what the TOTAL cost would be if we made this change
+        let futureTotalCost = 0;
+        STAT_NAMES.forEach(s => {
+            const val = (s === stat) ? newVal : baseStats[s];
+            futureTotalCost += POINT_COSTS[val];
+        });
+
+        if (futureTotalCost > MAX_POINTS) return; // Cannot afford
+
+        // 3. Apply Change
+        baseStats[stat] = newVal;
+        updatePointBuyUI();
+    }
+
+    function updatePointBuyUI() {
+        let usedPoints = 0;
+        STAT_NAMES.forEach(stat => {
+            const val = baseStats[stat];
+            usedPoints += POINT_COSTS[val];
+            document.getElementById(`val-${stat}`).innerText = val;
+        });
+        
+        const remaining = MAX_POINTS - usedPoints;
+        const ptDisplay = document.getElementById("pb-points");
+        ptDisplay.innerText = remaining;
+        
+        // Visual feedback
+        ptDisplay.style.color = remaining === 0 ? "#4CAF50" : "#FDD663";
+    }
+
+    // --- UPDATED CREATE FUNCTION ---
+   async function createCharacter() {
+        const name = document.getElementById("charName").value;
+        if(!name) return alert("Enter a name!");
+
+        const race = document.getElementById("charRace").value;
+        const cls = document.getElementById("charClass").value;
+        const backstory = document.getElementById("charBackstory").value.trim();
+        // --- NEW: Grab the World Setting ---
+        const setting = document.getElementById("charSetting").value.trim();
+
+        // 1. Start with the Point Buy stats you chose
+        // We use { ...baseStats } to create a copy so we don't mess up the calculator
+        let finalStats = { ...baseStats }; 
+
+        // 2. Apply Racial Bonuses
+        if (race === "Human") {
+            // Human: +1 to ALL attributes
+            // This turns a 15 into a 16, or an 8 into a 9
+            for(let key in finalStats) {
+                finalStats[key] += 1;
+            }
+        } 
+        else if (race === "Elf") {
+            // Standard High Elf: +2 Dex
+            finalStats["Dex"] += 2;
+            // (Optional: You could add +1 Int here too if you want strict 5e)
+        } 
+        else if (race === "Dwarf") {
+            // Mountain Dwarf: +2 Con
+            finalStats["Con"] += 2;
+            // (Optional: Mountain Dwarves also get +2 Str)
+        } 
+        else if (race === "Orc") {
+            // Standard Half-Orc: +2 Str, +1 Con
+            finalStats["Str"] += 2;
+            finalStats["Con"] += 1;
+        }
+        else if (race === "DragonBorn") {
+            finalStats["Str"] += 2;
+            finalStats["Cha"] += 1;
+        }
+        else if (race === "Gnome") {
+            finalStats["Int"] += 2;
+        }
+
+        // 3. Send the FINAL stats to the server
+        const charData = {
+            name: name,
+            race: race,
+            class: cls,
+            backstory: backstory,
+            world_setting: setting,
+            attributes: finalStats 
+        };
+
+        const res = await fetch("/create_character", {
+            method: "POST",
+            body: JSON.stringify(charData)
+        });
+
+        if (res.ok) {
+            creatorScreen.style.display = "none";
+            sidebar.style.display = "flex";
+            switchTab('play');
+            addMessageToUI("...The world begins to take shape...", false);
+            triggerOpeningScene();
+        }
+    }
+
+    // Call init when window loads
+    const originalOnLoad = window.onload;
+    window.onload = async function() {
+        if(originalOnLoad) await originalOnLoad();
+        initPointBuy(); // <--- START THE CALCULATOR
+    };
+
+    async function triggerOpeningScene() {
+        try {
+            const res = await fetch("/chat", {
+                method: "POST",
+                body: JSON.stringify({ message: "(System: The player has just created their character. Introduce the setting. Do not wait for input, start the story.)" })
+            });
+            // The opening scene is a special case where we just want the narrative,
+            // so we can treat it like a normal message for now.
+            const responseObj = await res.json();
+            addMessageToUI(responseObj.turn.narrative, false);
+            document.getElementById("user-input").disabled = false;
+            document.getElementById("send-btn").disabled = false;
+        } catch (e) { addMessageToUI("Error: GM Unresponsive.", false); }
+    }
+
+    async function switchTab(tab) {
+        document.querySelectorAll('.menu-item').forEach(el => el.classList.remove('active'));
+        const btn = document.getElementById('btn-' + tab);
+        if(btn) btn.classList.add('active');
+        if (tab === 'play') {
+            playView.style.display = 'flex';
+            sheetView.style.display = 'none';
+        } else {
+            playView.style.display = 'none';
+            sheetView.style.display = 'block';
+            await loadCharacterSheet();
+        }
+    }
+
+   async function loadCharacterSheet() {
+        try {
+            const res = await fetch('/get_character');
+            const char = await res.json();
+
+            // ... (Header / Vitals code remains the same) ...
+            document.getElementById('cs-name').innerText = char.name;
+            document.getElementById('cs-subtitle').innerText = `Level ${char.level} ${char.race} ${char.class}`;
+            // --- RESTORED HEALTH & XP BAR LOGIC ---
+            
+            // 1. Update HP Text
+            document.getElementById('cs-hp-text').innerText = `${char.hp}/${char.max_hp}`;
+            
+            // 2. Update HP Bar Width (Prevent errors if MaxHP is 0)
+            const hpPercent = char.max_hp > 0 ? (char.hp / char.max_hp) * 100 : 0;
+            document.getElementById('cs-hp-bar').style.width = `${hpPercent}%`;
+
+            // 3. Update XP Text
+            document.getElementById('cs-xp-text').innerText = `${char.xp}/${char.max_xp}`;
+            
+            // 4. Update XP Bar Width
+            const xpPercent = char.max_xp > 0 ? (char.xp / char.max_xp) * 100 : 0;
+            document.getElementById('cs-xp-bar').style.width = `${xpPercent}%`;
+            
+            // --------------------------------------
+
+            document.getElementById('cs-ac').innerText = char.ac || 10;
+
+            // NEW: CURRENCY
+            document.getElementById('cs-gp').innerText = char.gp || 0;
+            document.getElementById('cs-sp').innerText = char.sp || 0;
+            document.getElementById('cs-cp').innerText = char.cp || 0;
+
+            // --- UPDATED ATTRIBUTES SECTION ---
+            const attributes = ['Str', 'Dex', 'Con', 'Int', 'Wis', 'Cha'];
+            const availPoints = char.attribute_points || 0;
+
+            // 1. Show/Hide the "Unspent Points" Banner
+            const statsTab = document.getElementById('tab-stats');
+            let banner = document.getElementById('asi-banner');
+            
+            // Create banner if it doesn't exist yet
+            if (!banner) {
+                banner = document.createElement('div');
+                banner.id = 'asi-banner';
+                banner.style.cssText = "background: #FDD663; color: #131314; padding: 10px; border-radius: 8px; margin-bottom: 15px; font-weight: bold; display: none; justify-content: space-between; align-items: center;";
+                statsTab.insertBefore(banner, statsTab.firstChild);
+            }
+
+            if (availPoints > 0) {
+                banner.style.display = 'flex';
+                banner.innerHTML = `
+                    <span>💪 LEVEL UP! Unspent Points: <span id="ui-points">${availPoints}</span></span>
+                    <button onclick="saveStats()" style="padding: 5px 15px; font-size: 12px; background: #131314; color: white;">SAVE</button>
+                `;
+            } else {
+                banner.style.display = 'none';
+            }
+
+            // 2. Render the Stats
+            attributes.forEach(attr => {
+                const score = char.attributes ? (char.attributes[attr] || 10) : 10;
+                const modifier = Math.floor((score - 10) / 2);
+                const sign = modifier >= 0 ? '+' : '';
+                
+                const element = document.getElementById(`cs-${attr.toLowerCase()}`);
+                
+                // If points are available, show a (+) button
+                let btnHtml = "";
+                if (availPoints > 0 && score < 20) {
+                    btnHtml = `<button onclick="incrementStat('${attr}')" style="margin-left: 8px; background: #3C4043; border: none; color: #8AB4F8; cursor: pointer; border-radius: 4px; font-weight: bold;">+</button>`;
+                }
+
+                if (element) {
+                    element.innerHTML = `${score} <span class="stat-modifier">(${sign}${modifier})</span> ${btnHtml}`;
+                }
+            });
+            // ----------------------------------
+
+            // INVENTORY TAB
+            const invList = document.getElementById('cs-inventory');
+            invList.innerHTML = "";
+
+            // 1. Render Armor First
+            invList.innerHTML += "<h4 style='color:#8AB4F8; margin-bottom:5px; border-bottom: 1px solid #3C4043;'>Armor</h4>";
+            if(char.armors && char.armors.length > 0) {
+                char.armors.forEach((a, index) => { 
+                    const stealth = a.stealth_disadvantage ? `<span style="color:#F44336; font-size:12px;">(Stealth Disadv.)</span>` : "";
+                    const equipBtnText = a.equipped ? "Equipped" : "Equip";
+                    const equipBtnStyle = a.equipped ? "background:#3C4043; color:#8AB4F8;" : "background:#2D2E30; color:#9AA0A6;";
+                    const activeBorder = a.equipped ? "border-left: 3px solid #8AB4F8;" : "border-left: 3px solid transparent; opacity: 0.6;";
+
+                    invList.innerHTML += `<li style="padding: 10px; margin-bottom: 5px; background: #1E1F20; border-radius: 6px; display: flex; justify-content: space-between; align-items: center; ${activeBorder}">
+                        <div>
+                            <b style="color: ${a.equipped ? '#E3E3E3' : '#9AA0A6'};">${a.name}</b> <br>
+                            <span style="color:#9AA0A6; font-size: 14px;">${a.type} | AC: ${a.base_ac}</span> ${stealth}
+                        </div>
+                        <button onclick="toggleArmor(${index})" style="padding: 6px 12px; border:none; border-radius:12px; cursor:pointer; font-weight:bold; font-size:12px; transition: 0.2s; ${equipBtnStyle}">${equipBtnText}</button>
+                    </li>`; 
+                });
+            } else {
+                invList.innerHTML += "<li style='color:#555; padding-left: 10px;'>No armor</li>";
+            }
+
+            // 2. Render Weapons Second
+            invList.innerHTML += "<h4 style='color:#8AB4F8; margin-top:20px; margin-bottom:5px; border-bottom: 1px solid #3C4043;'>Weapons</h4>";
+            if(char.weapons && char.weapons.length > 0) {
+                char.weapons.forEach(w => { 
+                    const props = w.properties && w.properties.length > 0 ? `<i>(${w.properties.join(', ')})</i>` : "";
+                    invList.innerHTML += `<li style="padding: 10px 0; border-bottom: 1px solid #2D2E30;">
+                        <b>${w.name}</b> <br>
+                        <span style="color:#E67C73; font-size: 14px;">${w.damage} ${w.damage_type}</span> <span style="color:#9AA0A6; font-size: 12px;">${props}</span>
+                    </li>`; 
+                });
+            } else {
+                invList.innerHTML += "<li style='color:#555; padding-left: 10px;'>No weapons</li>";
+            }
+
+            // 3. Render General Gear Last
+            invList.innerHTML += "<h4 style='color:#8AB4F8; margin-top:20px; margin-bottom:5px; border-bottom: 1px solid #3C4043;'>Gear</h4>";
+            if(char.inventory && char.inventory.length > 0) {
+                char.inventory.forEach(item => { invList.innerHTML += `<li style="padding: 6px 0; border-bottom: 1px solid #2D2E30;">${item}</li>`; });
+            } else {
+                invList.innerHTML += "<li style='color:#555; padding-left: 10px;'>Empty</li>";
+            }
+
+            // SPELLS TAB
+            const limits = char.magic_limits;
+            const knownNames = char.spells || [];
+            
+            // 1. Calculate how many we currently know
+            let currentCantrips = 0;
+            let currentSpells = 0;
+            knownNames.forEach(name => {
+                const dbEntry = spellDatabase.find(s => s.name === name);
+                if (dbEntry) {
+                    if (dbEntry.level === 0) currentCantrips++;
+                    else currentSpells++;
+                }
+            });
+
+            // 2. Update HUD
+            document.getElementById('ui-cantrip-count').innerText = `${currentCantrips} / ${limits.max_cantrips || 0}`;
+            document.getElementById('ui-spell-count').innerText = `${currentSpells} / ${limits.max_spells || 0}`;
+
+            const slotContainer = document.getElementById('ui-spell-slots');
+            slotContainer.innerHTML = `<div class="slot-box"><span class="slot-title">Cantrips</span><span class="slot-value">∞</span></div>`;
+            // NEW CODE: Calculates used slots and changes the display format
+            if (limits.slots) {
+                for (const [lvl, count] of Object.entries(limits.slots)) {
+                    // 1. Safely check how many slots have been used so far
+                    const used = (char.slots_used && char.slots_used[lvl]) ? char.slots_used[lvl] : 0;
+                    
+                    // 2. Calculate remaining slots (ensure it doesn't drop below 0)
+                    const remaining = Math.max(0, count - used);
+                    
+                    // 3. Display Remaining / Max (e.g., "2/3") with a slightly adjusted font size to fit
+                    slotContainer.innerHTML += `
+                        <div class="slot-box">
+                            <span class="slot-title">${lvl}</span>
+                            <span class="slot-value" style="font-size: 16px;">${remaining}/${count}</span>
+                        </div>`;
+                }
+            }
+
+            // 3. Render List
+            const listContainer = document.getElementById('spell-list-container');
+            listContainer.innerHTML = "";
+
+            spellDatabase.forEach(spell => {
+                const isKnown = knownNames.includes(spell.name);
+                const meetsClassReq = spell.class_requirement.includes(char.class);
+                
+                if (currentSpellView === 'known' && !isKnown) return;
+                if (currentSpellView === 'all' && (!meetsClassReq)) return; // Hide spells for other classes
+
+                const isCantrip = spell.level === 0;
+                const tagColor = isCantrip ? "#137333" : "#FDD663";
+                const tagText = isCantrip ? "Cantrip" : `Level ${spell.level}`;
+                
+                // Check if they are allowed to learn it
+                let canLearn = true;
+                if (isCantrip && currentCantrips >= limits.max_cantrips) canLearn = false;
+                if (!isCantrip && currentSpells >= limits.max_spells) canLearn = false;
+
+                let btnHtml = isKnown 
+                    ? `<button class="spell-action-btn btn-cast" onclick="castSpell('${spell.name}')">🪄 Cast</button>`
+                    : `<button class="spell-action-btn" onclick="learnSpell('${spell.name}')" ${canLearn ? '' : 'disabled'}>Learn</button>`;
+
+                listContainer.innerHTML += `
+                    <div class="spell-card">
+                        <div class="spell-info">
+                            <h4>${spell.name}</h4>
+                            <p class="spell-desc">
+                                <span class="spell-tag" style="background:${tagColor}; color:${isCantrip?'white':'black'}">${tagText}</span> 
+                                ${spell.quick_description}
+                            </p>
+                        </div>
+                        <div>${btnHtml}</div>
+                    </div>`;
+            });
+
+        } catch (e) { console.error("Sheet error:", e); }
+    }
+    
+    function openSheetTab(tabName) {
+        // 1. Hide all contents
+        document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+        // 2. Deactivate all tabs
+        document.querySelectorAll('.sheet-tab').forEach(el => el.classList.remove('active'));
+        
+        // 3. Show specific content
+        document.getElementById('tab-' + tabName).classList.add('active');
+        // 4. Activate specific tab button (simple look-up)
+        // (This relies on the onclick handler context, or we can just iterate to find text)
+        const tabs = document.querySelectorAll('.sheet-tab');
+        tabs.forEach(t => {
+            if(t.innerText.toLowerCase() === tabName) t.classList.add('active');
+        });
+    }
+
+    document.getElementById("user-input").addEventListener("keypress", (e) => {
+        if (e.key === "Enter" && !e.target.disabled) sendMessage();
+    });
+
+    async function resetGame() {
+        if (!confirm("⚠️ ARE YOU SURE?\n\nThis will delete everything.")) return;
+        try {
+            const res = await fetch("/reset", { method: "POST" });
+            if (res.ok) location.reload(); else alert("Failed to reset.");
+        } catch (e) { alert("Error connecting to server."); }
+    }
+
+    
+    async function incrementStat(attr) {
+        // 1. Get current data
+        const res = await fetch('/get_character');
+        const char = await res.json();
+        
+        // 2. Modify locally
+        char.attributes[attr]++;
+        
+        // 3. Send update to server (Spend 1 point)
+        await fetch('/update_attributes', {
+            method: 'POST',
+            body: JSON.stringify({
+                attributes: char.attributes,
+                points_spent: 1
+            })
+        });
+
+        // 4. Reload UI
+        await loadCharacterSheet();
+    }
+
+    async function saveStats() {
+        // Since we save instantly on every click (easier implementation), 
+        // this button is just visual feedback or to close the menu.
+        alert("Stats Saved!");
+        await loadCharacterSheet();
+    }
+
+    async function toggleArmor(index) {
+        await fetch('/toggle_armor', {
+            method: 'POST',
+            body: JSON.stringify({ index: index })
+        });
+        // Reload the sheet to see the new AC and button states!
+        await loadCharacterSheet();
+    }
+
+    let spellDatabase = [];
+    let currentSpellView = 'known';
+
+    // Call this inside your window.onload
+    const loadDB = async () => {
+        const res = await fetch('/get_spells');
+        spellDatabase = await res.json();
+    };
+    loadDB();
+
+    function toggleSpellView(view) {
+        currentSpellView = view;
+        document.getElementById('btn-known-spells').style.color = view === 'known' ? '#8AB4F8' : '#9AA0A6';
+        document.getElementById('btn-all-spells').style.color = view === 'all' ? '#8AB4F8' : '#9AA0A6';
+        loadCharacterSheet();
+    }
+
+    async function learnSpell(spellName) {
+        await fetch('/learn_spell', { method: 'POST', body: JSON.stringify({ name: spellName }) });
+        await loadCharacterSheet();
+    }
+
+    function castSpell(spellName) {
+        document.getElementById("user-input").value = `I cast ${spellName}!`;
+        switchTab('play');
+        sendMessage();
+    }
+</script>
+</body>
+</html>

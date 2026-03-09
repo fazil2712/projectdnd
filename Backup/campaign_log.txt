@@ -1,0 +1,10 @@
+PLAYER: (System: The player has just created their character. Introduce the setting. Do not wait for input, start the story.)
+GM: The silence of the tomb is shattered by the sharp, crystalline crack of a stasis pod fracturing. You tumble onto freezing flagstones, your lungs burning as they take in the first breath of air in centuries. Your mind is a fractured mirror—flashes of soaring towers, the scent of ozone, and a feeling of god-like power flicker briefly before vanishing into a hollow void. You are AHALP, a name that carries a weight you can no longer feel, but your hands instinctively reach for the weathered quarterstaff and the leather-bound spellbook resting on a stone plinth beside you. 
+
+Looking up through a collapsed vaulted ceiling, you see the twin moons of Krynn: Solinari shines with a cold white light, and Lunitari glows a deep, ominous red. You are in the ruins of what was once a great Tower of High Sorcery, now choked by vines and dust. 
+
+A rasping hiss echoes from the shadows of the archway. A hunched, reptilian humanoid with dull brass scales and tattered leather armor steps into the moonlight. It is a Baaz Draconian, a scavenger of these ruins. It stares at your face, its reptilian eyes widening in primal terror. 'The... The Ancient?' it croaks in a broken dialect. 'The One Who Burned the Sky? You should be ash!' Terror turns to greed as it sees your weakened state. It raises a notched shortsword, its wings fluttering nervously. 'The conclave will pay many steels for your head, ghost-man!'
+
+(Enemy Stats: Baaz Draconian Scavenger: AC 12, HP 10, Shortsword +4 to hit, 1d6+2 piercing. Note: Baaz Draconians turn to stone upon death, potentially trapping weapons.)
+
+The creature lunges at you! What do you do?
