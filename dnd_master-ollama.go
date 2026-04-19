@@ -15,24 +15,41 @@ import (
 
 // --- CONFIGURATION ---
 const (
-	ModelName    = "gemini-3-flash-preview:cloud" // Change if using mistral, deepseek-r1, etc.
-	OllamaURL    = "http://localhost:11434/api/generate"
-	HistoryFile  = "campaign_log.txt"
-	RulebookFile = "rules.txt"
-	LoreFile     = "lore.txt"
-	CharFile     = "character.json"
-	SpellsFile   = "spells.json"
-	Port         = ":8080"
+	ModelName      = "kimi-k2.5:cloud" // Recommended for local JSON generation. Can also use "mistral"
+	HistoryFile    = "campaign_log.txt"
+	RulebookFile   = "rules.txt"
+	LoreFile       = "lore.txt"
+	CharFile       = "character.json"
+	SpellsFile     = "spells.json"
+	Port           = ":8080"
+	SummaryFile    = "memory_summary.txt" // AI's Long Term Memory
+	RecentLogFile  = "memory_recent.txt"  // AI's Short Term Memory (Active Context)
+	MaxRecentTurns = 10                   // Limit before we summarize
+	OllamaURL      = "http://localhost:11434/api/generate"
 )
 
-// --- DATA STRUCTURES ---
+// --- OLLAMA API STRUCTURES ---
+type OllamaRequest struct {
+	Model  string `json:"model"`
+	Prompt string `json:"prompt"`
+	Format string `json:"format,omitempty"` // Set to "json" for handleChat
+	Stream bool   `json:"stream"`           // Set to false for simple handling
+}
 
+type OllamaResponse struct {
+	Model    string `json:"model"`
+	Response string `json:"response"`
+	Done     bool   `json:"done"`
+}
+
+// --- DATA STRUCTURES ---
 type CharacterSheet struct {
 	Name            string         `json:"name"`
 	AC              int            `json:"ac"`
 	Race            string         `json:"race"`
 	Class           string         `json:"class"`
 	Backstory       string         `json:"backstory"`
+	WorldSetting    string         `json:"world_setting"`
 	Level           int            `json:"level"`
 	XP              int            `json:"xp"`
 	MaxXP           int            `json:"max_xp"`
@@ -49,7 +66,7 @@ type CharacterSheet struct {
 	Armors          []Armor        `json:"armors"`
 	Inventory       []string       `json:"inventory"`
 	Spells          []string       `json:"spells"`
-	SlotsUsed       map[string]int `json:"slots_used"` // <--- NEW: Track used slots
+	SlotsUsed       map[string]int `json:"slots_used"`
 }
 
 type SpellDef struct {
@@ -122,17 +139,6 @@ type GameTurn struct {
 	LongRest       bool          `json:"long_rest"`
 }
 
-type OllamaRequest struct {
-	Model  string `json:"model"`
-	Prompt string `json:"prompt"`
-	Format string `json:"format"`
-	Stream bool   `json:"stream"`
-}
-
-type OllamaResponse struct {
-	Response string `json:"response"`
-}
-
 type ChatRequest struct {
 	Message string `json:"message"`
 }
@@ -159,9 +165,44 @@ func main() {
 	http.HandleFunc("/learn_spell", handleLearnSpell)
 
 	fmt.Println("--- D&D AI Game Engine Running (Ollama Powered) ---")
-	fmt.Printf("Ensure Ollama is running: 'ollama run %s'\n", ModelName)
+	fmt.Printf("Ensure Ollama is running locally and you have pulled the '%s' model.\n", ModelName)
 	fmt.Printf("Open: http://localhost%s\n", Port)
 	log.Fatal(http.ListenAndServe(Port, nil))
+}
+
+// --- API HELPER ---
+
+// Helper to call local Ollama API
+func callOllamaAPI(prompt string, requireJSON bool) string {
+	reqBody := OllamaRequest{
+		Model:  ModelName,
+		Prompt: prompt,
+		Stream: false,
+	}
+
+	if requireJSON {
+		reqBody.Format = "json"
+		// Ollama specifically requires you to mention JSON in the prompt for best results
+		reqBody.Prompt += "\n\nIMPORTANT: You must respond in valid JSON format."
+	}
+
+	jsonData, _ := json.Marshal(reqBody)
+
+	resp, err := http.Post(OllamaURL, "application/json", bytes.NewBuffer(jsonData))
+	if err != nil {
+		log.Println("Ollama Connection Error (Is it running?):", err)
+		return `{"narrative": "System Error: Could not connect to Ollama. Ensure it is running using 'ollama serve'."}`
+	}
+	defer resp.Body.Close()
+
+	body, _ := ioutil.ReadAll(resp.Body)
+	var ollamaResp OllamaResponse
+	if err := json.Unmarshal(body, &ollamaResp); err != nil {
+		log.Println("Error unmarshaling Ollama response:", err)
+		return ""
+	}
+
+	return ollamaResp.Response
 }
 
 // --- HANDLERS ---
@@ -170,7 +211,6 @@ func handleGetCharacter(w http.ResponseWriter, r *http.Request) {
 	sheet := loadCharacter()
 	limits := calculateSpellLimits(&sheet)
 
-	// Create a combined struct to send to the UI without saving to file
 	type UIResponse struct {
 		CharacterSheet
 		MagicLimits SpellLimits `json:"magic_limits"`
@@ -217,14 +257,13 @@ func handleCharacterCreation(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 
-	// Default Setup
 	newChar.Level = 1
 	newChar.XP = 0
 	newChar.MaxXP = 300
 	newChar.Inventory = []string{}
 	newChar.Features = []string{}
 	newChar.Proficiencies = []string{}
-	newChar.SlotsUsed = make(map[string]int) // <--- Initialize Spell Slots
+	newChar.SlotsUsed = make(map[string]int)
 	newChar.GP = 10
 	newChar.SP = 10
 	newChar.CP = 10
@@ -233,7 +272,6 @@ func handleCharacterCreation(w http.ResponseWriter, r *http.Request) {
 		newChar.Attributes = map[string]int{"Str": 8, "Dex": 8, "Con": 8, "Int": 8, "Wis": 8, "Cha": 8}
 	}
 
-	// Race Features
 	switch newChar.Race {
 	case "Elf":
 		newChar.Features = append(newChar.Features, "Darkvision", "Fey Ancestry", "Trance")
@@ -247,7 +285,6 @@ func handleCharacterCreation(w http.ResponseWriter, r *http.Request) {
 		newChar.Features = append(newChar.Features, "Darkvision", "Gnome Cunning")
 	}
 
-	// HP Calc
 	hitDie := getHitDie(newChar.Class)
 	conScore := newChar.Attributes["Con"]
 	conMod := getModifier(conScore)
@@ -255,7 +292,6 @@ func handleCharacterCreation(w http.ResponseWriter, r *http.Request) {
 	newChar.MaxHP = hitDie + conMod
 	newChar.HP = newChar.MaxHP
 
-	// Starter Gear, SKILLS, WEAPONS & ARMOR
 	newChar.Weapons = []Weapon{}
 	newChar.Armors = []Armor{}
 
@@ -290,12 +326,11 @@ func handleCharacterCreation(w http.ResponseWriter, r *http.Request) {
 		newChar.Inventory = append(newChar.Inventory, "arcane focus", "scholar's pack", "20 bolts")
 		newChar.Proficiencies = append(newChar.Proficiencies, "Arcana", "Intimidation")
 		if newChar.Attributes["Cha"] < 14 {
-			newChar.Attributes["Cha"] = 15 // Boost if using default stats
+			newChar.Attributes["Cha"] = 15
 		}
 	}
 
 	updateAC(&newChar)
-
 	saveCharacter(newChar)
 	os.WriteFile(HistoryFile, []byte(""), 0644)
 	os.WriteFile(LoreFile, []byte("### KNOWN LORE ###\n"), 0644)
@@ -318,13 +353,15 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 	}
 	playerInput := req.Message
 
-	// 1. Load Context
 	rules, _ := os.ReadFile(RulebookFile)
-	history, _ := os.ReadFile(HistoryFile)
+	summaryData, _ := os.ReadFile("memory_summary.txt")
+	recentData, _ := os.ReadFile("memory_recent.txt")
+
+	combinedHistory := fmt.Sprintf("=== PREVIOUS STORY SUMMARY ===\n%s\n\n=== RECENT EVENTS (Focus on this) ===\n%s",
+		string(summaryData), string(recentData))
 	lore, _ := os.ReadFile(LoreFile)
 	charSheet := loadCharacter()
 
-	// 1.5 Format Equipment for AI Readability
 	armorDetails := ""
 	for _, a := range charSheet.Armors {
 		status := "Unequipped"
@@ -363,18 +400,13 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 		spellDetails = "None\n"
 	}
 
-	// --- NEW: CALCULATE & INJECT SPELL SLOT STATUS ---
 	limits := calculateSpellLimits(&charSheet)
 	spellSlotStatus := "Spell Slots Available:\n"
 	if len(limits.Slots) > 0 {
 		hasSlots := false
-		// Try to print in standard order 1-9
 		for i := 1; i <= 9; i++ {
 			key := fmt.Sprintf("Level %d", i)
-			// Also check for Warlock Pact slots roughly
 			if strings.EqualFold(charSheet.Class, "Warlock") {
-				// Warlock handling is tricky because the map key changes based on level
-				// We will rely on the Fallback below for Warlocks or just iterate the map
 				break
 			}
 
@@ -389,14 +421,11 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 
-		// Fallback Loop (For Warlocks or mixed keys)
 		if !hasSlots || strings.EqualFold(charSheet.Class, "Warlock") {
-			// Clear it and rebuild from map iteration if standard loop failed
 			if strings.EqualFold(charSheet.Class, "Warlock") {
 				spellSlotStatus = "Spell Slots Available:\n"
 			}
 			for k, max := range limits.Slots {
-				// If we already added it in the loop above, skip (simple duplicate check)
 				if !strings.Contains(spellSlotStatus, k+":") {
 					used := charSheet.SlotsUsed[k]
 					remaining := max - used
@@ -410,11 +439,11 @@ func handleChat(w http.ResponseWriter, r *http.Request) {
 	} else {
 		spellSlotStatus = "None (Cantrips Only)\n"
 	}
-	// -------------------------------------------------
 
-	// 2. Build the "Mega-Prompt" for Ollama
 	fullPrompt := fmt.Sprintf(`%s
 
+=== WORLD SETTING ===
+%s
 === CHARACTER BACKSTORY ===
 %s
 
@@ -443,42 +472,22 @@ Proficiencies: %v
 === CURRENT TURN ===
 PLAYER: %s
 `, string(rules),
+		charSheet.WorldSetting,
 		charSheet.Backstory,
 		string(lore),
-		string(history),
+		string(combinedHistory),
 		charSheet.Name, charSheet.Race, charSheet.Class,
 		charSheet.HP, charSheet.MaxHP, charSheet.XP, charSheet.MaxXP, charSheet.AC,
 		charSheet.GP, charSheet.SP, charSheet.CP,
 		weaponDetails, armorDetails, charSheet.Inventory, charSheet.Spells,
-		spellSlotStatus, // <--- INJECTED HERE
+		spellSlotStatus,
 		charSheet.Attributes,
 		charSheet.Features, charSheet.Proficiencies,
 		playerInput)
 
-	// 3. Prepare Request to Ollama
-	ollamaReq := OllamaRequest{
-		Model:  ModelName,
-		Prompt: fullPrompt,
-		Format: "json",
-		Stream: false,
-	}
-	jsonData, _ := json.Marshal(ollamaReq)
+	// Send to Ollama (JSON Required)
+	aiRawText := callOllamaAPI(fullPrompt, true)
 
-	// 4. Send to Ollama
-	resp, err := http.Post(OllamaURL, "application/json", bytes.NewBuffer(jsonData))
-	if err != nil {
-		log.Println("Ollama Connection Error:", err)
-		http.Error(w, "Is Ollama running? "+err.Error(), 500)
-		return
-	}
-	defer resp.Body.Close()
-
-	body, _ := ioutil.ReadAll(resp.Body)
-	var ollamaResp OllamaResponse
-	json.Unmarshal(body, &ollamaResp)
-	aiRawText := ollamaResp.Response
-
-	// 5. PARSE JSON (Robust)
 	var turn GameTurn
 	start := strings.Index(aiRawText, "{")
 	end := strings.LastIndex(aiRawText, "}")
@@ -493,12 +502,10 @@ PLAYER: %s
 		turn = GameTurn{Narrative: aiRawText}
 	}
 
-	// --- 6. SMART DICE & COMBAT ENGINE ---
 	var plainTextEnemyLog string
 	var logHTML string
 
 	if turn.DiceRoll != nil {
-
 		if turn.DiceRoll.RolledValue < 1 {
 			turn.DiceRoll.RolledValue = rand.Intn(20) + 1
 		}
@@ -550,14 +557,13 @@ PLAYER: %s
 			}
 
 		} else {
-			// === ENEMY ROLL ===
 			total := turn.DiceRoll.RolledValue + turn.DiceRoll.Modifier
 			turn.DiceRoll.Success = (total >= turn.DiceRoll.DC)
 
-			outcomeColor := "#F44336" // Red
+			outcomeColor := "#F44336"
 			outcomeText := "FAILURE"
 			if turn.DiceRoll.Success {
-				outcomeColor = "#4CAF50" // Green
+				outcomeColor = "#4CAF50"
 				outcomeText = "SUCCESS"
 			}
 
@@ -589,21 +595,14 @@ PLAYER: %s
 			turn.DiceRoll = nil
 		}
 	}
-	// ------------------------------------
 
-	// --- RESTING LOGIC ---
 	if turn.LongRest {
-		// 1. Restore HP to Max
 		charSheet.HP = charSheet.MaxHP
-
-		// 2. Clear Spell Slots (The critical part!)
 		charSheet.SlotsUsed = make(map[string]int)
-
 		turn.Narrative += "\n[SYSTEM] 💤 **LONG REST:** HP fully restored. Spell Slots regained."
 	}
 
 	if turn.ShortRest {
-		// Simple Short Rest: Heal 1 Hit Die + Con Mod (Example logic)
 		hitDie := getHitDie(charSheet.Class)
 		conMod := getModifier(charSheet.Attributes["Con"])
 		heal := rand.Intn(hitDie) + 1 + conMod
@@ -611,7 +610,6 @@ PLAYER: %s
 			heal = 1
 		}
 
-		// Don't overheat
 		if charSheet.HP < charSheet.MaxHP {
 			charSheet.HP += heal
 			if charSheet.HP > charSheet.MaxHP {
@@ -621,13 +619,11 @@ PLAYER: %s
 		} else {
 			turn.Narrative += "\n[SYSTEM] ☕ **SHORT REST:** You catch your breath, but you are already at full health."
 		}
-		// Short rests usually reset Warlock slots, but we'll keep it simple for now
 		if strings.EqualFold(charSheet.Class, "Warlock") {
 			charSheet.SlotsUsed = make(map[string]int)
 			turn.Narrative += " (Pact Magic restored)."
 		}
 	}
-	// ---------------------
 
 	fullTurnLog := turn.Narrative
 
@@ -645,14 +641,10 @@ PLAYER: %s
 		fullTurnLog += " " + turn.DiceRoll.Consequence
 	}
 
-	// --- NEW: SPELL SLOT CONSUMPTION LOGIC ---
 	if turn.SpellLevelUsed > 0 {
-		// Construct the key (Simple "Level X" or Warlock "Level X (Pact)")
 		slotKey := fmt.Sprintf("Level %d", turn.SpellLevelUsed)
 
 		if strings.EqualFold(charSheet.Class, "Warlock") {
-			// Warlocks need to find the specific "Pact" key from their Limits
-			// because they only have one type of slot
 			pactLimits := calculateSpellLimits(&charSheet)
 			for k := range pactLimits.Slots {
 				if strings.Contains(k, "Pact") {
@@ -668,7 +660,6 @@ PLAYER: %s
 		charSheet.SlotsUsed[slotKey]++
 		fullTurnLog += fmt.Sprintf("\n[SYSTEM] 📉 Spell Slot Consumed: %s", slotKey)
 	}
-	// -----------------------------------------
 
 	changes := []string{}
 	if turn.GPChange != 0 {
@@ -753,17 +744,30 @@ PLAYER: %s
 	}
 
 	updateAC(&charSheet)
-
 	saveCharacter(charSheet)
 
-	newEntry := fmt.Sprintf("PLAYER: %s\nGM: %s\n", playerInput, fullTurnLog)
-	appendToFile(HistoryFile, newEntry)
+	updateMemorySystem(playerInput, fullTurnLog)
 
 	w.Header().Set("Content-Type", "application/json")
 	json.NewEncoder(w).Encode(ChatResponse{Turn: turn})
 }
 
-// --- NEW HANDLER ---
+func callOllamaToSummarize(textToSummarize string) string {
+	prompt := fmt.Sprintf(`SYSTEM: You are a dedicated campaign scribe. Your job is to summarize the following D&D gameplay chunk into a dense, detailed set of bullet points.
+    
+CRITICAL INSTRUCTIONS:
+1. Capture specific details: NPC names, exact locations, lore drops, and player choices.
+2. Preserve the narrative flavor, emotional tones, and important dialogue beats.
+3. Ignore dice rolls, HP numbers, and raw game mechanics.
+4. Format the output as a clean bulleted list (using standard asterisks * or dashes -).
+
+TEXT TO SUMMARIZE:
+%s`, textToSummarize)
+
+	// Call Ollama (false = plain text, not JSON)
+	return strings.TrimSpace(callOllamaAPI(prompt, false))
+}
+
 func handleToggleArmor(w http.ResponseWriter, r *http.Request) {
 	if r.Method != http.MethodPost {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
@@ -855,10 +859,15 @@ func handleReset(w http.ResponseWriter, r *http.Request) {
 		http.Error(w, "Method not allowed", http.StatusMethodNotAllowed)
 		return
 	}
+
 	os.Remove(CharFile)
 	os.WriteFile(HistoryFile, []byte(""), 0644)
 	os.WriteFile(LoreFile, []byte("### KNOWN LORE ###\n"), 0644)
-	fmt.Println("--- GAME RESET: All files wiped ---")
+
+	os.Remove("memory_recent.txt")
+	os.Remove("memory_summary.txt")
+
+	fmt.Println("--- GAME RESET: All memory files wiped ---")
 	w.WriteHeader(http.StatusOK)
 }
 
@@ -1077,7 +1086,6 @@ func calculateSpellLimits(char *CharacterSheet) SpellLimits {
 	className := strings.ToLower(char.Class)
 	lvl := char.Level
 
-	// --- WIZARD & CLERIC (Standard Spellcasting) ---
 	if className == "wizard" || className == "cleric" {
 		limits.MaxCantrips = 3
 		if lvl >= 4 {
@@ -1116,7 +1124,6 @@ func calculateSpellLimits(char *CharacterSheet) SpellLimits {
 		}
 	}
 
-	// --- WARLOCK (Pact Magic) ---
 	if className == "warlock" {
 		limits.MaxCantrips = 2
 		if lvl >= 4 {
@@ -1184,4 +1191,26 @@ func calculateSpellLimits(char *CharacterSheet) SpellLimits {
 	}
 
 	return limits
+}
+
+func updateMemorySystem(newPlayerInput string, newAiResponse string) {
+	fullEntry := fmt.Sprintf("PLAYER: %s\nGM: %s\n", newPlayerInput, newAiResponse)
+	appendToFile(HistoryFile, fullEntry)
+	appendToFile(RecentLogFile, fullEntry)
+
+	recentBytes, _ := os.ReadFile(RecentLogFile)
+	recentText := string(recentBytes)
+
+	turns := strings.Split(recentText, "PLAYER:")
+
+	if len(turns) > MaxRecentTurns+1 {
+		turnsToSummarize := strings.Join(turns[1:6], "PLAYER:")
+		turnsToKeep := "PLAYER:" + strings.Join(turns[6:], "PLAYER:")
+
+		summary := callOllamaToSummarize("PLAYER:" + turnsToSummarize)
+		appendToFile(SummaryFile, summary+"\n\n")
+		os.WriteFile(RecentLogFile, []byte(turnsToKeep), 0644)
+
+		fmt.Println("--- [SYSTEM] Memory Optimized: Old turns summarized ---")
+	}
 }

@@ -1,24 +1,25 @@
 {
-  "name": "HALP",
-  "ac": 10,
+  "name": "AHALP",
+  "ac": 13,
   "race": "Human",
   "class": "Wizard",
-  "backstory": "Born into a life of abuse in the real world, HALP was on the verge of ending it all when he was whisked away to another dimension. There, he helped a hero complete a grand quest, only to be ripped away the moment they triumphed. He soon realized his fate: he is an eternal supporting player, teleported from world to world to aid \"Main Characters\"—or even villains—only to have his stats and gear reset to zero every time he moves on.\n\n\n\n\n\n\n\nDespite these resets, HALP has become a master of all trades. He has studied under the greatest mentors across the multiverse, mastering elite martial arts and become the pinnacle of the magic world.\n\n\n\n\n\n\n\nAfter a rare, crushing defeat at the hands of a villain, he expected death. Instead, he awoke in this world. While the cycle feels familiar, HALP senses a shift in the air. After a lifetime of finishing everyone else's stories, he feels this world might finally hold the end of his own.",
-  "level": 2,
-  "xp": 600,
-  "max_xp": 900,
-  "hp": 7,
-  "max_hp": 13,
-  "gp": 9,
-  "sp": 15,
-  "cp": 15,
+  "backstory": "Born in a cramped basin town, **AHALP** is a nineteen-year-old self-taught wizard who traded formal training for stolen spells and rooftop experiments. After a rogue storm charm turned his hair shock-white—a \"curse\" he wears as a badge of spontaneity—he dedicated his life to breaking oppressive rules and gifting small miracles to the downtrodden. Armed with a ribbon-tied willow wand and a spellbook smelling of rain, this **Chaotic Good** human uses his unpredictable magic to erase debts, guide the lost, and hunt for the truth behind his own lightning-streaked power.",
+  "world_setting": "standard dnd 5e forgotten realms",
+  "level": 1,
+  "xp": 0,
+  "max_xp": 300,
+  "hp": 9,
+  "max_hp": 9,
+  "gp": 10,
+  "sp": 10,
+  "cp": 10,
   "attribute_points": 0,
   "attributes": {
     "Cha": 9,
     "Con": 16,
-    "Dex": 9,
+    "Dex": 16,
     "Int": 16,
-    "Str": 16,
+    "Str": 9,
     "Wis": 9
   },
   "features": [],
@@ -34,36 +35,14 @@
       "properties": [
         "versatile"
       ]
-    },
-    {
-      "name": "Serrated Shank",
-      "damage": "1d4",
-      "damage_type": "piercing",
-      "properties": [
-        "finesse",
-        "light"
-      ]
     }
   ],
   "armors": [],
   "inventory": [
     "Spellbook",
     "component pouch",
-    "scholar's pack",
-    "Salt-Rat, Tattered Shark-Hide Map",
-    "serrated shanks",
-    "2 ool-goth resonance-cylinder"
+    "scholar's pack"
   ],
-  "spells": [
-    "Prestidigitation",
-    "Ray of Frost",
-    "Comprehend Languages",
-    "Shield",
-    "Mending",
-    "Unseen Servant",
-    "Burning Hands"
-  ],
-  "slots_used": {
-    "Level 1": 2
-  }
+  "spells": null,
+  "slots_used": {}
 }

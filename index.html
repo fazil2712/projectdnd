@@ -436,6 +436,11 @@
                 <label style="color:#aaa; font-size: 12px;">Backstory</label>
                 <textarea id="charBackstory" class="char-input" maxlength="1000" placeholder="My village was destroyed..." style="min-height: 60px;"></textarea>
             </div>
+
+            <div class="form-group">
+                <label style="color:#aaa; font-size: 12px;">World Setting (Theme/Genre)</label>
+                <textarea id="charSetting" class="char-input" maxlength="500" placeholder="e.g. A grimdark low-magic medieval world, or a steampunk city in the sky..." style="min-height: 40px;"></textarea>
+            </div>
             
             <button class="start-btn" onclick="createCharacter()">Begin Adventure</button>
         </div>
@@ -889,6 +894,8 @@
         const race = document.getElementById("charRace").value;
         const cls = document.getElementById("charClass").value;
         const backstory = document.getElementById("charBackstory").value.trim();
+        // --- NEW: Grab the World Setting ---
+        const setting = document.getElementById("charSetting").value.trim();
 
         // 1. Start with the Point Buy stats you chose
         // We use { ...baseStats } to create a copy so we don't mess up the calculator
@@ -931,6 +938,7 @@
             race: race,
             class: cls,
             backstory: backstory,
+            world_setting: setting,
             attributes: finalStats 
         };
 
@@ -1131,9 +1139,21 @@
 
             const slotContainer = document.getElementById('ui-spell-slots');
             slotContainer.innerHTML = `<div class="slot-box"><span class="slot-title">Cantrips</span><span class="slot-value">∞</span></div>`;
+            // NEW CODE: Calculates used slots and changes the display format
             if (limits.slots) {
                 for (const [lvl, count] of Object.entries(limits.slots)) {
-                    slotContainer.innerHTML += `<div class="slot-box"><span class="slot-title">${lvl}</span><span class="slot-value">${count}</span></div>`;
+                    // 1. Safely check how many slots have been used so far
+                    const used = (char.slots_used && char.slots_used[lvl]) ? char.slots_used[lvl] : 0;
+                    
+                    // 2. Calculate remaining slots (ensure it doesn't drop below 0)
+                    const remaining = Math.max(0, count - used);
+                    
+                    // 3. Display Remaining / Max (e.g., "2/3") with a slightly adjusted font size to fit
+                    slotContainer.innerHTML += `
+                        <div class="slot-box">
+                            <span class="slot-title">${lvl}</span>
+                            <span class="slot-value" style="font-size: 16px;">${remaining}/${count}</span>
+                        </div>`;
                 }
             }
 
