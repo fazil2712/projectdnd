@@ -1,21 +1,22 @@
 package main
 
 import (
-	"bytes"
+	"context"
 	"encoding/json"
 	"fmt"
-	"io/ioutil"
 	"log"
 	"math/rand"
 	"net/http"
 	"os"
 	"strings"
 	"time"
+
+	"google.golang.org/genai"
 )
 
 // --- CONFIGURATION ---
 const (
-	ModelName      = "gemini-3-flash-preview" // Fast, cheap, and massive context window
+	ModelName      = "gemini-3.1-pro-preview" // Fast, cheap, and massive context window
 	HistoryFile    = "campaign_log.txt"
 	RulebookFile   = "rules.txt"
 	LoreFile       = "lore.txt"
@@ -32,6 +33,7 @@ type GeminiPart struct {
 	Text string `json:"text"`
 }
 type GeminiContent struct {
+	Role  string       `json:"role"`
 	Parts []GeminiPart `json:"parts"`
 }
 type GeminiGenerationConfig struct {
@@ -182,45 +184,52 @@ func main() {
 // --- API HELPER ---
 
 // Helper to call Google Gemini API
+// Helper to call Google Vertex AI API via the official SDK
+// Helper to call Google Vertex AI API via the new unified Gen AI SDK
 func callGeminiAPI(prompt string, requireJSON bool) string {
-	apiKey := os.Getenv("GEMINI_API_KEY")
-	if apiKey == "" {
-		log.Println("ERROR: GEMINI_API_KEY environment variable is missing!")
-		return `{"narrative": "System Error: Gemini API Key not found. Please set the GEMINI_API_KEY environment variable."}`
+	ctx := context.Background()
+
+	projectID := os.Getenv("GOOGLE_CLOUD_PROJECT")
+	location := "us-central1" // Default region
+
+	if projectID == "" {
+		log.Println("ERROR: GOOGLE_CLOUD_PROJECT environment variable is missing!")
+		return `{"narrative": "System Error: GOOGLE_CLOUD_PROJECT not set. Check your terminal environment variables."}`
 	}
 
-	url := "https://generativelanguage.googleapis.com/v1beta/models/" + ModelName + ":generateContent?key=" + apiKey
-
-	reqBody := GeminiRequest{
-		Contents: []GeminiContent{
-			{Parts: []GeminiPart{{Text: prompt}}},
-		},
-	}
-
-	// Force JSON output if the engine needs it (for handleChat)
-	if requireJSON {
-		reqBody.GenerationConfig.ResponseMimeType = "application/json"
-	}
-
-	jsonData, _ := json.Marshal(reqBody)
-
-	resp, err := http.Post(url, "application/json", bytes.NewBuffer(jsonData))
+	// 1. Initialize the new unified Gen AI Client
+	client, err := genai.NewClient(ctx, &genai.ClientConfig{
+		Project:  projectID,
+		Location: location,
+		Backend:  genai.BackendVertexAI, // Explicitly route through your $300 Vertex AI trial
+	})
 	if err != nil {
-		log.Println("Gemini API Connection Error:", err)
-		return ""
+		log.Println("Gen AI Client Error:", err)
+		return `{"narrative": "System Error: Failed to initialize Gen AI client."}`
 	}
-	defer resp.Body.Close()
+	// Note: The new unified client manages its own connections, so no client.Close() is needed!
 
-	body, _ := ioutil.ReadAll(resp.Body)
-	var geminiResp GeminiResponse
-	json.Unmarshal(body, &geminiResp)
-
-	// Safely extract the text response
-	if len(geminiResp.Candidates) > 0 && len(geminiResp.Candidates[0].Content.Parts) > 0 {
-		return geminiResp.Candidates[0].Content.Parts[0].Text
+	// 2. Configure the generation options (JSON if required)
+	var config *genai.GenerateContentConfig
+	if requireJSON {
+		config = &genai.GenerateContentConfig{
+			ResponseMIMEType: "application/json",
+		}
 	}
 
-	log.Println("Gemini returned an empty or error response:", string(body))
+	// 3. Send the prompt using the new Models interface
+	resp, err := client.Models.GenerateContent(ctx, ModelName, genai.Text(prompt), config)
+	if err != nil {
+		log.Println("Gen AI Generation Error:", err)
+		return `{"narrative": "System Error: Failed to generate response from Vertex AI."}`
+	}
+
+	// 4. The new SDK has a built-in helper to safely extract the text
+	if text := resp.Text(); text != "" {
+		return text
+	}
+
+	log.Println("Gen AI returned an empty or unexpected response format.")
 	return ""
 }
 
